@@ -134,6 +134,17 @@ function label(ctx: Ctx, value: string, x: number, y: number, color: string, siz
   ctx.fillText(value, x, y);
 }
 
+const CHAR_WIDTH_CACHE = new Map<number, number>();
+function monoCharWidth(ctx: Ctx, size: number) {
+  let w = CHAR_WIDTH_CACHE.get(size);
+  if (w === undefined) {
+    ctx.font = `500 ${size}px ${MONO}`;
+    w = ctx.measureText("0").width;
+    CHAR_WIDTH_CACHE.set(size, w);
+  }
+  return w;
+}
+
 /* ---------- Market: loose prints -> bars, one failed attempt, one breakout ---------- */
 
 const CYCLE = 36;
@@ -188,9 +199,10 @@ function drawMarket(field: Field, band: Band) {
     const seenPivot = lens(x1, y);
     const seenAttempt = lens(attemptX, y);
     const seenBreak = lens(breakX, y);
-    label(ctx, "pivot", x1, y - 6, rgba(RUST, 0.2 * form(x1, y) + 0.7 * seenPivot));
-    label(ctx, "failed", attemptX - 18, yOf(0.8), rgba(RUST, 0.9 * seenAttempt));
-    label(ctx, "breakout", breakX - 58, yOf(0.84), rgba(PASS, 0.95 * seenBreak));
+    const pivotA = 0.2 * form(x1, y) + 0.7 * seenPivot;
+    if (pivotA > 0.03) label(ctx, "pivot", x1, y - 6, rgba(RUST, pivotA));
+    if (seenAttempt > 0.03) label(ctx, "failed", attemptX - 18, yOf(0.8), rgba(RUST, 0.9 * seenAttempt));
+    if (seenBreak > 0.03) label(ctx, "breakout", breakX - 58, yOf(0.84), rgba(PASS, 0.95 * seenBreak));
   }
 
   for (let i = first; i <= last; i++) {
@@ -296,8 +308,8 @@ function drawTokens(field: Field, band: Band) {
   const size = compact ? 11 : 13;
   const gap = size * 2.3;
   const mid = band.top + band.height / 2;
+  const charW = monoCharWidth(ctx, size);
   ctx.font = `500 ${size}px ${MONO}`;
-  const charW = ctx.measureText("0").width;
   ctx.textBaseline = "middle";
   ctx.textAlign = "center";
 
@@ -383,12 +395,15 @@ function drawLanes(field: Field, band: Band) {
   for (let k = 0; k < lanes; k++) {
     ctx.lineWidth = 1;
     ctx.strokeStyle = field.settle(INK, 0.5, 0.34);
-    trace(field, 6, (x) => laneY(k, x));
-    ctx.save();
-    ctx.globalAlpha *= lens(focus.x, straight(k));
-    ctx.strokeStyle = field.reveal(INK, 0.5);
-    trace(field, 6, (x) => laneY(k, x));
-    ctx.restore();
+    trace(field, 10, (x) => laneY(k, x));
+    const laneNear = lens(focus.x, straight(k));
+    if (laneNear > 0.02) {
+      ctx.save();
+      ctx.globalAlpha *= laneNear;
+      ctx.strokeStyle = field.reveal(INK, 0.5);
+      trace(field, 10, (x) => laneY(k, x));
+      ctx.restore();
+    }
   }
 
   for (let j = Math.floor(scroll / gatePitch) - 1; j * gatePitch - scroll < w + 20; j++) {
@@ -493,7 +508,7 @@ function drawBody(field: Field, band: Band) {
     };
     ctx.lineWidth = k === 0 ? 1 : 1.3;
     ctx.strokeStyle = field.settle(tone, 0.52, 0.55);
-    trace(field, 3, y);
+    trace(field, 5, y);
 
     const near = lens(focus.x, base);
     if (near > 0.02) {
@@ -501,7 +516,7 @@ function drawBody(field: Field, band: Band) {
       ctx.globalAlpha *= near;
       ctx.lineWidth = k === 0 ? 1.3 : 2;
       ctx.strokeStyle = field.reveal(tone, 0.95);
-      trace(field, 3, y);
+      trace(field, 5, y);
       ctx.restore();
     }
   });
@@ -584,15 +599,20 @@ export default function HeroSignalCanvas() {
   const focusRef = useRef<Point | null>(null);
   const timeRef = useRef(START);
 
-  useCanvasLoop(canvasRef, playing, (ctx, w, h, dt) => {
-    timeRef.current += dt;
-    const target = pointerRef.current ?? idleFocus(timeRef.current);
-    const focus = focusRef.current ?? target;
-    const pull = 1 - Math.exp(-dt * (pointerRef.current ? 5 : 1.4));
-    const next = { x: lerp(focus.x, target.x, pull), y: lerp(focus.y, target.y, pull) };
-    focusRef.current = next;
-    drawScene(ctx, w, h, timeRef.current, { x: next.x * w, y: next.y * h });
-  });
+  useCanvasLoop(
+    canvasRef,
+    playing,
+    (ctx, w, h, dt) => {
+      timeRef.current += dt;
+      const target = pointerRef.current ?? idleFocus(timeRef.current);
+      const focus = focusRef.current ?? target;
+      const pull = 1 - Math.exp(-dt * (pointerRef.current ? 5 : 1.4));
+      const next = { x: lerp(focus.x, target.x, pull), y: lerp(focus.y, target.y, pull) };
+      focusRef.current = next;
+      drawScene(ctx, w, h, timeRef.current, { x: next.x * w, y: next.y * h });
+    },
+    { minFrameMs: 33, maxDpr: 1.5, pauseOnScroll: true },
+  );
 
   // The hero copy sits above the canvas, so pointer events are read on the section.
   useEffect(() => {
@@ -634,7 +654,7 @@ export default function HeroSignalCanvas() {
       <canvas
         ref={canvasRef}
         aria-hidden="true"
-        className="absolute inset-0 z-0 h-full w-full"
+        className="absolute inset-0 z-0 h-full w-full [contain:strict]"
       />
       <button
         type="button"
