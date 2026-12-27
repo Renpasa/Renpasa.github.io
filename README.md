@@ -1,4 +1,4 @@
-# Yang-Hao Li (Mysti) — Portfolio
+# Yang-Hao Li — Portfolio
 
 Static bilingual (English / Traditional Chinese) engineering portfolio built with React, TypeScript, Vite, Tailwind CSS, HTML5 Canvas, and locally bundled interactive demos.
 
