@@ -1,0 +1,68 @@
+{
+ "schema": "qbridge.m2_demo.v1",
+ "strategy": "P60 daily scan",
+ "first": "2022-07-21",
+ "last": "2026-12-10",
+ "capital": 1000000.0,
+ "final": 2135781.996183561,
+ "universe": 1981,
+ "signals": 10893,
+ "skipped_full": 9955,
+ "odd_lots": {
+  "cagr": 12.341372429045183,
+  "max_dd": -45.69275169360907
+ },
+ "before_move": 16,
+ "sealed": {
+  "cagr": 15.354037243029396,
+  "total": 87.17506179999195,
+  "max_dd": -42.57856686059533
+ },
+ "account": {
+  "total": 113.57819961835611,
+  "cagr": 18.87509322975771,
+  "sharpe": 0.778245915550393,
+  "max_dd": -42.57856686059534,
+  "dd_now": -28.396902025686344
+ },
+ "benchmark": {
+  "symbol": "0050.TW",
+  "total": 248.80566214135285,
+  "cagr": 32.93209205711418,
+  "sharpe": 1.2782481074145744,
+  "max_dd": -27.5107322332685,
+  "dd_now": -21.802576417063435
+ },
+ "stats": {
+  "trades": 843,
+  "win_rate": 33.68920521945433,
+  "profit_factor": 1.2095279014612275,
+  "avg_win": 16.980774647887323,
+  "avg_loss": -7.155080500894456,
+  "avg_bars": 12.336892052194543,
+  "stopped": 55.16014234875445,
+  "top10_share": 126.54790509052394,
+  "net": 1135777,
+  "worst": -26.03,
+  "worst_of_account": 3.6894076824073987
+ },
+ "last_buy": {
+  "date": "2026-11-12",
+  "total": 113.82568142380558,
+  "benchmark": 286.51955124567723
+ },
+ "order_test": {
+  "runs": 200,
+  "p5": -3.857999999999999,
+  "median": 12.379999999999999,
+  "p95": 29.00549999999998,
+  "beat_benchmark": 7
+ },
+ "sources": {
+  "ledger": "9f5614b581673094ea776ad4962d637402f5740c2fb0dc33851d75f42c9aeab3",
+  "panel": "9cf4e8459028a6b5ddbde5cc2f555f473e1c8207ddfdfae5b75a94c786df1ace",
+  "pack": "b0c87f44525400ea1e4b59f375ae21aa6cfc003eb45a11b615bb0c4434f79b57",
+  "benchmark": "Yahoo chart API adjclose (dividends and splits adjusted)",
+  "chart_library": "c46c8cf0ece6dbb2c827220ac3c4f530b839766b3f87ec604c6e4a4587f48cbd"
+ }
+}

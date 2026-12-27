@@ -1,0 +1,3103 @@
+{
+  "schema": "portfolio.w1.m1_fullday.v1",
+  "title": "2026-12-01 KOL Daily (full-day): 21 episodes across 19 programs",
+  "selection": {
+    "date": "2026-12-01",
+    "weekday": "Tuesday",
+    "edition_id": "attended-2026-12-01-dba1c6020e1f61be",
+    "daily_edition_id": "daily-2026-12-01-f34793bc68c047bd8e8631ac1118cfbf",
+    "status": "COMPOSED",
+    "mode": "ATTENDED_PARENT",
+    "publication_kind": "PILOT_ATTENDED / NOT_SCHEDULED",
+    "provider_calls_editorial": 0,
+    "qualified": false,
+    "rationale": "Strongest already-completed full-day edition in the local inventory: 21/21 eligible episodes acquired and included (100% completeness), 0 pending, 0 withheld, 19 programs, all 21 included YouTube URLs verified public, and 36/36 published clauses SUPPORTED. It beats 12/02 on completeness/pending and public-URL purity (12/02 has 24 included but 1 source withheld and 1 unlisted URL), 12/12 on coverage (9 included, 1 pending), and 10/22 on pending (2 withheld) / editorial clean verdicts (1 UNSUPPORTED).",
+    "disclaimer": "KOL 節目觀點整理；節目觀點歸屬於節目或明確署名的講者；轉述他人觀點不計為獨立觀點；不構成投資建議。"
+  },
+  "full_day_overview": {
+    "date": "2026-12-01",
+    "weekday": "Tuesday",
+    "coverage": {
+      "tracked_channels_configured": 42,
+      "channels_scanned_verified": 27,
+      "complete_scan_channels": 0,
+      "observed_upload_channels": 27,
+      "active_channels": 27,
+      "discovered_candidates": 98,
+      "eligible_full_episodes": 21,
+      "filtered_non_eligible": 61,
+      "unresolved_candidates": 16,
+      "acquired_episodes": 21,
+      "included_episodes": 21,
+      "pending": 0,
+      "dropped_withheld": 0,
+      "distinct_programs": 19,
+      "episode_qa": {
+        "PROVISIONAL": 14,
+        "REPORT_READY": 7
+      },
+      "discovery_window_taipei": {
+        "start": "2026-12-02T00:10:22.431454+08:00",
+        "end": "2026-12-02T00:10:45.589045+08:00"
+      },
+      "provider_window_taipei": [
+        {
+          "opened": "2026-12-02T00:12:03+08:00",
+          "closed": "2026-12-02T00:44:42+08:00",
+          "closing_state": "RESTORED",
+          "stop_sha256": "7a5d9bc9312bfbd51dee01023efd08bdb432f0594cc9d8ec8c41584369d4827d"
+        }
+      ],
+      "provider_window_seconds": 1959.0,
+      "full_day_completeness": "21/21 eligible acquired and included (100%); 0 pending; 0 withheld",
+      "scan_limit": "Configured 42 channels, official RSS read 42, observed uploads on 27 channels, 98 candidates; RSS does not prove a complete census or absence of uploads. 0 complete-scan receipts; 16 candidates remain unresolved."
+    },
+    "total_video_duration_seconds": 40173,
+    "total_video_duration_minutes": 669.5,
+    "corpus_ledger_context": {
+      "corpus_ledger_rows": 98,
+      "episode_bound_citations": 396,
+      "episode_reports": 21,
+      "l4_canonical_claims": 0,
+      "l4_outcome": "NOT_PROCESSED_LEDGER_MISSING for 21/21; canonical L4 route withheld",
+      "configured_channels": 42,
+      "rss_feeds_read": 42
+    },
+    "verification": {
+      "candidate_clauses": 36,
+      "published_clauses": 36,
+      "published_article_clauses": 26,
+      "published_index_clauses": 10,
+      "verdict_counts": {
+        "SUPPORTED": 36,
+        "PARTIAL": 0,
+        "UNSUPPORTED": 0,
+        "NOT_CHECKED": 0
+      },
+      "retention": 1.0,
+      "soft_flags": 1,
+      "soft_flag_note": "c07 carries NUMBER_NOT_IN_CITED_SPANS:42,000,43,000,45,000 but remains SUPPORTED; no clause dropped.",
+      "sources_cited": 21,
+      "sources_not_cited": [],
+      "published_article_clauses_with_named_speaker": 0,
+      "published_relay_clauses": 1,
+      "independent_review": "NOT_PERFORMED (Parent self-check; not independent acceptance)",
+      "attribution_bug_evidence": "None on 2026-12-01; verified 2026-12-12 S-21 R03/R28 catch and 12/15 decoupling fallback proof are linked under secondary_bug_catch_proof.",
+      "security_index_reconciliation": {
+        "input_mentions": 11,
+        "surfaced": 11,
+        "unresolved": 0,
+        "excluded": 0,
+        "balanced": true
+      }
+    },
+    "public_video_verification": {
+      "checked_episodes": 21,
+      "public_episodes": 21,
+      "missing_or_nonpublic": [],
+      "verified_by": "yt-dlp public metadata (2026.03.17), 2026-12-20"
+    },
+    "provenance_sha256": {
+      "daily_json": "0b1b567271ba67f79a8579a8789d6a41713d289b44861a0d350afbdfa53b7848",
+      "editorial_result_json": "755122302bcd1a2f8aac0345bc69c38633b2276860876393d2c390f40f469408",
+      "editorial_article_md": "b3f3c64e69ae3ce6345de3d8564f1a0e88bbc4f191150bf666b511410f075bf4",
+      "editorial_composition_json": "2be57b0d5f584e2a655006d99095c175789ff9172c4614393d4b7b41f56edce2",
+      "security_index_json": "55f52471c73110ca8c33d149ec42cdc817718635631ff23de708b7914e32ae71",
+      "editorial_manifest_json": "bd67bfb6953abac58ed331d49b54b514301ffacb8b88e22e65743fdff97c98d0",
+      "editorial_qa_md": "46b411e9b6bd4770f013b1b2fb826928ad55c1adfa82a11cffd27290d593ef76",
+      "operations_receipt_json": "f183192e60975f32190bd081df50d919b852c6bdd70db635c8dd5e53ab74fe91",
+      "corpus_ledger_json": "221e05673ce156cd2abd50c20e38cb3504d14e9106d2e628b3cf94275dae1659"
+    }
+  },
+  "episodes": [
+    {
+      "source_id": "--bwYISiYYs",
+      "channel": "TVBS財經",
+      "program": "財經鈔能力",
+      "title": "輝達迎關鍵12月！老黃聽證會能過關？AI股止跌回升？｜#財經鈔能力 #錢進華爾街 #趙慶翔 #施雅棠 20261201",
+      "video_id": "--bwYISiYYs",
+      "youtube_url": "https://www.youtube.com/watch?v=--bwYISiYYs",
+      "published_at": "2026-12-01T18:00:13+08:00",
+      "duration_seconds": 1528,
+      "duration_minutes": 25.5,
+      "public_video": {
+        "availability": "public",
+        "verified_by": "yt-dlp public metadata (2026.03.17)",
+        "verified_at": "2026-12-20"
+      },
+      "episode_qa": {
+        "status": "PROVISIONAL",
+        "reasons": [
+          "UNSUPPORTED_PERSON_ATTRIBUTION",
+          "UNSUPPORTED_SECURITY_CODE"
+        ],
+        "bound_citations": 18
+      },
+      "article_reference": {
+        "number": 16,
+        "anchor": "#ref-16"
+      },
+      "security_index_tickers": [],
+      "editorial_clauses": [
+        "c20"
+      ],
+      "cited_in_editorial": true
+    },
+    {
+      "source_id": "AW-tqsBOtyo",
+      "channel": "玩股網楚狂人",
+      "program": "玩股網楚狂人",
+      "title": "50歲退休金不夠？三步驟加速又不怕畢業｜ 就是愛玩股｜楚狂人｜玩股網20261201",
+      "video_id": "AW-tqsBOtyo",
+      "youtube_url": "https://www.youtube.com/watch?v=AW-tqsBOtyo",
+      "published_at": "2026-12-01T20:00:09+08:00",
+      "duration_seconds": 2956,
+      "duration_minutes": 49.3,
+      "public_video": {
+        "availability": "public",
+        "verified_by": "yt-dlp public metadata (2026.03.17)",
+        "verified_at": "2026-12-20"
+      },
+      "episode_qa": {
+        "status": "PROVISIONAL",
+        "reasons": [
+          "UNSUPPORTED_SECURITY_CODE"
+        ],
+        "bound_citations": 22
+      },
+      "article_reference": {
+        "number": 20,
+        "anchor": "#ref-20"
+      },
+      "security_index_tickers": [],
+      "editorial_clauses": [
+        "c26"
+      ],
+      "cited_in_editorial": true
+    },
+    {
+      "source_id": "B3zbdAXLbXY",
+      "channel": "貝拉聊財經",
+      "program": "貝拉聊財經",
+      "title": "Anthropic的双面游戏！看懂盛宴背后的真正博弈...！",
+      "video_id": "B3zbdAXLbXY",
+      "youtube_url": "https://www.youtube.com/watch?v=B3zbdAXLbXY",
+      "published_at": "2026-12-01T10:00:33+08:00",
+      "duration_seconds": 902,
+      "duration_minutes": 15.0,
+      "public_video": {
+        "availability": "public",
+        "verified_by": "yt-dlp public metadata (2026.03.17)",
+        "verified_at": "2026-12-20"
+      },
+      "episode_qa": {
+        "status": "REPORT_READY",
+        "reasons": [],
+        "bound_citations": 9
+      },
+      "article_reference": {
+        "number": 17,
+        "anchor": "#ref-17"
+      },
+      "security_index_tickers": [],
+      "editorial_clauses": [
+        "c22"
+      ],
+      "cited_in_editorial": true
+    },
+    {
+      "source_id": "Dhl1r7282kI",
+      "channel": "老王愛說笑",
+      "program": "老王愛說笑",
+      "title": "面板雙虎要漲了？台玻富喬又來了？華邦電報復反彈？南亞翻多了？2026/12/01【老王不只三分鐘】",
+      "video_id": "Dhl1r7282kI",
+      "youtube_url": "https://www.youtube.com/watch?v=Dhl1r7282kI",
+      "published_at": "2026-12-01T19:00:00+08:00",
+      "duration_seconds": 2202,
+      "duration_minutes": 36.7,
+      "public_video": {
+        "availability": "public",
+        "verified_by": "yt-dlp public metadata (2026.03.17)",
+        "verified_at": "2026-12-20"
+      },
+      "episode_qa": {
+        "status": "PROVISIONAL",
+        "reasons": [
+          "UNSUPPORTED_PERSON_ATTRIBUTION",
+          "UNSUPPORTED_SECURITY_CODE"
+        ],
+        "bound_citations": 25
+      },
+      "article_reference": {
+        "number": 11,
+        "anchor": "#ref-11"
+      },
+      "security_index_tickers": [
+        "1303",
+        "2344"
+      ],
+      "editorial_clauses": [
+        "c11",
+        "c29",
+        "c30"
+      ],
+      "cited_in_editorial": true
+    },
+    {
+      "source_id": "I4eZ_qzp9ms",
+      "channel": "投資明明很簡單",
+      "program": "投資明明很簡單",
+      "title": "閉門會議仁勳惶惶 非農前還會晃 2026.12.01 #投資明明很簡單 #紀緯明 分析師",
+      "video_id": "I4eZ_qzp9ms",
+      "youtube_url": "https://www.youtube.com/watch?v=I4eZ_qzp9ms",
+      "published_at": "2026-12-01T15:56:19+08:00",
+      "duration_seconds": 2958,
+      "duration_minutes": 49.3,
+      "public_video": {
+        "availability": "public",
+        "verified_by": "yt-dlp public metadata (2026.03.17)",
+        "verified_at": "2026-12-20"
+      },
+      "episode_qa": {
+        "status": "PROVISIONAL",
+        "reasons": [
+          "UNSUPPORTED_PERSON_ATTRIBUTION",
+          "UNSUPPORTED_SECURITY_CODE"
+        ],
+        "bound_citations": 30
+      },
+      "article_reference": {
+        "number": 10,
+        "anchor": "#ref-10"
+      },
+      "security_index_tickers": [
+        "2368"
+      ],
+      "editorial_clauses": [
+        "c10",
+        "c28"
+      ],
+      "cited_in_editorial": true
+    },
+    {
+      "source_id": "JOFPiildKrs",
+      "channel": "郭哲榮分析師-摩爾證券投顧",
+      "program": "郭哲榮分析師-摩爾證券投顧",
+      "title": "【V轉6800點 是假的?】2026/12/1(字幕版)",
+      "video_id": "JOFPiildKrs",
+      "youtube_url": "https://www.youtube.com/watch?v=JOFPiildKrs",
+      "published_at": "2026-12-01T18:29:21+08:00",
+      "duration_seconds": 3045,
+      "duration_minutes": 50.8,
+      "public_video": {
+        "availability": "public",
+        "verified_by": "yt-dlp public metadata (2026.03.17)",
+        "verified_at": "2026-12-20"
+      },
+      "episode_qa": {
+        "status": "PROVISIONAL",
+        "reasons": [
+          "UNSUPPORTED_PERSON_ATTRIBUTION",
+          "UNSUPPORTED_SECURITY_CODE"
+        ],
+        "bound_citations": 29
+      },
+      "article_reference": {
+        "number": 7,
+        "anchor": "#ref-7"
+      },
+      "security_index_tickers": [],
+      "editorial_clauses": [
+        "c05"
+      ],
+      "cited_in_editorial": true
+    },
+    {
+      "source_id": "LK3gHKi5wzw",
+      "channel": "美投侃新闻",
+      "program": "美投侃新闻",
+      "title": "年底牛市要来了？AI天才的万亿预言！ANT以退为进？谷歌的逆袭！",
+      "video_id": "LK3gHKi5wzw",
+      "youtube_url": "https://www.youtube.com/watch?v=LK3gHKi5wzw",
+      "published_at": "2026-12-01T09:01:13+08:00",
+      "duration_seconds": 1372,
+      "duration_minutes": 22.9,
+      "public_video": {
+        "availability": "public",
+        "verified_by": "yt-dlp public metadata (2026.03.17)",
+        "verified_at": "2026-12-20"
+      },
+      "episode_qa": {
+        "status": "REPORT_READY",
+        "reasons": [],
+        "bound_citations": 15
+      },
+      "article_reference": {
+        "number": 3,
+        "anchor": "#ref-3"
+      },
+      "security_index_tickers": [],
+      "editorial_clauses": [
+        "c01",
+        "c21"
+      ],
+      "cited_in_editorial": true
+    },
+    {
+      "source_id": "NRZectyc1fo",
+      "channel": "TVBS財經",
+      "program": "財經鈔能力",
+      "title": "光通訊逾10檔亮燈鎖漲停 CPO跌深反彈誰是黑馬？｜#財經鈔能力 #趙慶翔 #施雅棠 20261201",
+      "video_id": "NRZectyc1fo",
+      "youtube_url": "https://www.youtube.com/watch?v=NRZectyc1fo",
+      "published_at": "2026-12-01T19:30:03+08:00",
+      "duration_seconds": 879,
+      "duration_minutes": 14.7,
+      "public_video": {
+        "availability": "public",
+        "verified_by": "yt-dlp public metadata (2026.03.17)",
+        "verified_at": "2026-12-20"
+      },
+      "episode_qa": {
+        "status": "PROVISIONAL",
+        "reasons": [
+          "UNSUPPORTED_PERSON_ATTRIBUTION",
+          "UNSUPPORTED_SECURITY_CODE"
+        ],
+        "bound_citations": 11
+      },
+      "article_reference": null,
+      "security_index_tickers": [
+        "3105"
+      ],
+      "editorial_clauses": [
+        "c32"
+      ],
+      "cited_in_editorial": true
+    },
+    {
+      "source_id": "NjscSlMhaVE",
+      "channel": "视野环球财经",
+      "program": "视野环球财经",
+      "title": "美股 标普大概率见底了吗？投行新点位！对冲基金下场温和试盘！NVDA、AMD、GOOG、AMZN、TSLA！",
+      "video_id": "NjscSlMhaVE",
+      "youtube_url": "https://www.youtube.com/watch?v=NjscSlMhaVE",
+      "published_at": "2026-12-01T10:09:24+08:00",
+      "duration_seconds": 1971,
+      "duration_minutes": 32.9,
+      "public_video": {
+        "availability": "public",
+        "verified_by": "yt-dlp public metadata (2026.03.17)",
+        "verified_at": "2026-12-20"
+      },
+      "episode_qa": {
+        "status": "REPORT_READY",
+        "reasons": [],
+        "bound_citations": 18
+      },
+      "article_reference": {
+        "number": 2,
+        "anchor": "#ref-2"
+      },
+      "security_index_tickers": [
+        "AMZN"
+      ],
+      "editorial_clauses": [
+        "c01",
+        "c16",
+        "c17",
+        "c35"
+      ],
+      "cited_in_editorial": true
+    },
+    {
+      "source_id": "P_so2cyFOiA",
+      "channel": "TVBS財經",
+      "program": "財經鈔能力",
+      "title": "台股反彈閃見4萬2還有戲？年底4萬5可期？｜#財經鈔能力 #趙慶翔 #阿信 20261201",
+      "video_id": "P_so2cyFOiA",
+      "youtube_url": "https://www.youtube.com/watch?v=P_so2cyFOiA",
+      "published_at": "2026-12-01T19:00:36+08:00",
+      "duration_seconds": 2484,
+      "duration_minutes": 41.4,
+      "public_video": {
+        "availability": "public",
+        "verified_by": "yt-dlp public metadata (2026.03.17)",
+        "verified_at": "2026-12-20"
+      },
+      "episode_qa": {
+        "status": "PROVISIONAL",
+        "reasons": [
+          "UNSUPPORTED_PERSON_ATTRIBUTION",
+          "UNSUPPORTED_SECURITY_CODE"
+        ],
+        "bound_citations": 30
+      },
+      "article_reference": {
+        "number": 9,
+        "anchor": "#ref-9"
+      },
+      "security_index_tickers": [
+        "3491"
+      ],
+      "editorial_clauses": [
+        "c07",
+        "c33"
+      ],
+      "cited_in_editorial": true
+    },
+    {
+      "source_id": "VHOi39mn2Ik",
+      "channel": "阳光财经",
+      "program": "阳光财经",
+      "title": "美股眼看又V了。【2026-11-30】",
+      "video_id": "VHOi39mn2Ik",
+      "youtube_url": "https://www.youtube.com/watch?v=VHOi39mn2Ik",
+      "published_at": "2026-12-01T08:24:21+08:00",
+      "duration_seconds": 801,
+      "duration_minutes": 13.3,
+      "public_video": {
+        "availability": "public",
+        "verified_by": "yt-dlp public metadata (2026.03.17)",
+        "verified_at": "2026-12-20"
+      },
+      "episode_qa": {
+        "status": "REPORT_READY",
+        "reasons": [],
+        "bound_citations": 7
+      },
+      "article_reference": {
+        "number": 15,
+        "anchor": "#ref-15"
+      },
+      "security_index_tickers": [],
+      "editorial_clauses": [
+        "c17"
+      ],
+      "cited_in_editorial": true
+    },
+    {
+      "source_id": "X4N4VtQB6yY",
+      "channel": "TradingKey 美股財經",
+      "program": "TradingKey 美股財經",
+      "title": "谷歌做對了什麼？Gemini殺回AI榜首，Google股價卻還在半山腰？一條看懂這波反彈你該上車還是觀望",
+      "video_id": "X4N4VtQB6yY",
+      "youtube_url": "https://www.youtube.com/watch?v=X4N4VtQB6yY",
+      "published_at": "2026-12-01T17:52:58+08:00",
+      "duration_seconds": 886,
+      "duration_minutes": 14.8,
+      "public_video": {
+        "availability": "public",
+        "verified_by": "yt-dlp public metadata (2026.03.17)",
+        "verified_at": "2026-12-20"
+      },
+      "episode_qa": {
+        "status": "REPORT_READY",
+        "reasons": [],
+        "bound_citations": 10
+      },
+      "article_reference": {
+        "number": 4,
+        "anchor": "#ref-4"
+      },
+      "security_index_tickers": [
+        "GOOGL"
+      ],
+      "editorial_clauses": [
+        "c01",
+        "c23",
+        "c36"
+      ],
+      "cited_in_editorial": true
+    },
+    {
+      "source_id": "XBpnbx36Qa0",
+      "channel": "雷老闆",
+      "program": "雷老闆",
+      "title": "【融資不敢增 嘎空行情來了？金像電怎麼了？黃仁勳還要過3關 拉回能買？】20261201 雷老闆《股市電電電》EP94",
+      "video_id": "XBpnbx36Qa0",
+      "youtube_url": "https://www.youtube.com/watch?v=XBpnbx36Qa0",
+      "published_at": "2026-12-01T15:32:52+08:00",
+      "duration_seconds": 2631,
+      "duration_minutes": 43.9,
+      "public_video": {
+        "availability": "public",
+        "verified_by": "yt-dlp public metadata (2026.03.17)",
+        "verified_at": "2026-12-20"
+      },
+      "episode_qa": {
+        "status": "PROVISIONAL",
+        "reasons": [
+          "UNSUPPORTED_SECURITY_CODE"
+        ],
+        "bound_citations": 26
+      },
+      "article_reference": {
+        "number": 6,
+        "anchor": "#ref-6"
+      },
+      "security_index_tickers": [
+        "2368"
+      ],
+      "editorial_clauses": [
+        "c04",
+        "c05",
+        "c27"
+      ],
+      "cited_in_editorial": true
+    },
+    {
+      "source_id": "acf1fFhWSkQ",
+      "channel": "游庭皓的財經皓角",
+      "program": "游庭皓的財經皓角",
+      "title": "2026/12/1(二)美股止跌了!12月能解套嗎?老黃闖國會 AI能翻身?【早晨財經速解讀】",
+      "video_id": "acf1fFhWSkQ",
+      "youtube_url": "https://www.youtube.com/watch?v=acf1fFhWSkQ",
+      "published_at": "2026-12-01T09:05:17+08:00",
+      "duration_seconds": 1900,
+      "duration_minutes": 31.7,
+      "public_video": {
+        "availability": "public",
+        "verified_by": "yt-dlp public metadata (2026.03.17)",
+        "verified_at": "2026-12-20"
+      },
+      "episode_qa": {
+        "status": "REPORT_READY",
+        "reasons": [],
+        "bound_citations": 19
+      },
+      "article_reference": {
+        "number": 1,
+        "anchor": "#ref-1"
+      },
+      "security_index_tickers": [],
+      "editorial_clauses": [
+        "c01",
+        "c02",
+        "c18",
+        "c19"
+      ],
+      "cited_in_editorial": true
+    },
+    {
+      "source_id": "eTifMjAQXgs",
+      "channel": "謝晨彥分析師-摩爾證券投顧",
+      "program": "謝晨彥分析師-摩爾證券投顧",
+      "title": "【大漲警訊】小股狂飆.大股熄火,三大考驗將至! #鐵板神授 謝晨彥分析師",
+      "video_id": "eTifMjAQXgs",
+      "youtube_url": "https://www.youtube.com/watch?v=eTifMjAQXgs",
+      "published_at": "2026-12-01T17:04:39+08:00",
+      "duration_seconds": 2182,
+      "duration_minutes": 36.4,
+      "public_video": {
+        "availability": "public",
+        "verified_by": "yt-dlp public metadata (2026.03.17)",
+        "verified_at": "2026-12-20"
+      },
+      "episode_qa": {
+        "status": "PROVISIONAL",
+        "reasons": [
+          "UNSUPPORTED_PERSON_ATTRIBUTION",
+          "UNSUPPORTED_SECURITY_CODE"
+        ],
+        "bound_citations": 19
+      },
+      "article_reference": {
+        "number": 8,
+        "anchor": "#ref-8"
+      },
+      "security_index_tickers": [],
+      "editorial_clauses": [
+        "c06",
+        "c15"
+      ],
+      "cited_in_editorial": true
+    },
+    {
+      "source_id": "iZCWYkTOWhc",
+      "channel": "老李玩钱",
+      "program": "老李玩钱",
+      "title": "3支ETF攻守兼备！现在可买入布局，长期稳定盈利",
+      "video_id": "iZCWYkTOWhc",
+      "youtube_url": "https://www.youtube.com/watch?v=iZCWYkTOWhc",
+      "published_at": "2026-12-01T08:01:32+08:00",
+      "duration_seconds": 1037,
+      "duration_minutes": 17.3,
+      "public_video": {
+        "availability": "public",
+        "verified_by": "yt-dlp public metadata (2026.03.17)",
+        "verified_at": "2026-12-20"
+      },
+      "episode_qa": {
+        "status": "REPORT_READY",
+        "reasons": [],
+        "bound_citations": 9
+      },
+      "article_reference": {
+        "number": 19,
+        "anchor": "#ref-19"
+      },
+      "security_index_tickers": [],
+      "editorial_clauses": [
+        "c25"
+      ],
+      "cited_in_editorial": true
+    },
+    {
+      "source_id": "jPbxN2w5ris",
+      "channel": "理財達人秀 EBCmoneyshow",
+      "program": "理財達人秀",
+      "title": "【理財達人秀】拚萬點行情 大戶回補股！12月作夢 低軌擴散封測.材料.CPO！外資悄買回 百元下黑馬！｜李兆華、蔡明翰、紀緯明、高憲容2026.12.01【電視完整版】",
+      "video_id": "jPbxN2w5ris",
+      "youtube_url": "https://www.youtube.com/watch?v=jPbxN2w5ris",
+      "published_at": "2026-12-01T21:00:03+08:00",
+      "duration_seconds": 2926,
+      "duration_minutes": 48.8,
+      "public_video": {
+        "availability": "public",
+        "verified_by": "yt-dlp public metadata (2026.03.17)",
+        "verified_at": "2026-12-20"
+      },
+      "episode_qa": {
+        "status": "PROVISIONAL",
+        "reasons": [
+          "UNSUPPORTED_PERSON_ATTRIBUTION",
+          "UNSUPPORTED_SECURITY_CODE"
+        ],
+        "bound_citations": 30
+      },
+      "article_reference": {
+        "number": 5,
+        "anchor": "#ref-5"
+      },
+      "security_index_tickers": [
+        "2455"
+      ],
+      "editorial_clauses": [
+        "c03",
+        "c08",
+        "c09"
+      ],
+      "cited_in_editorial": true
+    },
+    {
+      "source_id": "lzw0i5eWsww",
+      "channel": "財報狗",
+      "program": "財報狗",
+      "title": "日月光：CPO 客戶已超過 3 家，明年營收目標 5 億美元不變｜美銀線上會議重點｜財報狗",
+      "video_id": "lzw0i5eWsww",
+      "youtube_url": "https://www.youtube.com/watch?v=lzw0i5eWsww",
+      "published_at": "2026-12-01T20:05:43+08:00",
+      "duration_seconds": 229,
+      "duration_minutes": 3.8,
+      "public_video": {
+        "availability": "public",
+        "verified_by": "yt-dlp public metadata (2026.03.17)",
+        "verified_at": "2026-12-20"
+      },
+      "episode_qa": {
+        "status": "PROVISIONAL",
+        "reasons": [
+          "UNSUPPORTED_SECURITY_CODE"
+        ],
+        "bound_citations": 1
+      },
+      "article_reference": {
+        "number": 14,
+        "anchor": "#ref-14"
+      },
+      "security_index_tickers": [],
+      "editorial_clauses": [
+        "c14"
+      ],
+      "cited_in_editorial": true
+    },
+    {
+      "source_id": "lzyzMobjTp8",
+      "channel": "股市擺渡人",
+      "program": "股市擺渡人",
+      "title": "大世科、昇達科、世芯-KY、華通果然連續噴出，還能買嗎？｜股市擺渡人 #陳玠儒分析師 2026.12.01 #台股 #股票 #投資 #AI #JJ大叔 #抄底 #技術分析 #美股",
+      "video_id": "lzyzMobjTp8",
+      "youtube_url": "https://www.youtube.com/watch?v=lzyzMobjTp8",
+      "published_at": "2026-12-01T14:30:38+08:00",
+      "duration_seconds": 1912,
+      "duration_minutes": 31.9,
+      "public_video": {
+        "availability": "public",
+        "verified_by": "yt-dlp public metadata (2026.03.17)",
+        "verified_at": "2026-12-20"
+      },
+      "episode_qa": {
+        "status": "PROVISIONAL",
+        "reasons": [
+          "UNSUPPORTED_SECURITY_CODE"
+        ],
+        "bound_citations": 16
+      },
+      "article_reference": {
+        "number": 12,
+        "anchor": "#ref-12"
+      },
+      "security_index_tickers": [],
+      "editorial_clauses": [
+        "c12"
+      ],
+      "cited_in_editorial": true
+    },
+    {
+      "source_id": "meelAUQTzzQ",
+      "channel": "股市隱者",
+      "program": "股市隱者",
+      "title": "EP469｜只有買0050還不夠，為什麼大家都該配置美股？",
+      "video_id": "meelAUQTzzQ",
+      "youtube_url": "https://www.youtube.com/watch?v=meelAUQTzzQ",
+      "published_at": "2026-12-01T18:00:36+08:00",
+      "duration_seconds": 1336,
+      "duration_minutes": 22.3,
+      "public_video": {
+        "availability": "public",
+        "verified_by": "yt-dlp public metadata (2026.03.17)",
+        "verified_at": "2026-12-20"
+      },
+      "episode_qa": {
+        "status": "PROVISIONAL",
+        "reasons": [
+          "UNSUPPORTED_SECURITY_CODE"
+        ],
+        "bound_citations": 14
+      },
+      "article_reference": {
+        "number": 18,
+        "anchor": "#ref-18"
+      },
+      "security_index_tickers": [
+        "2330"
+      ],
+      "editorial_clauses": [
+        "c24",
+        "c25",
+        "c34"
+      ],
+      "cited_in_editorial": true
+    },
+    {
+      "source_id": "nmyjClyeR5o",
+      "channel": "一綺聊股",
+      "program": "一綺聊股",
+      "title": "華通連四漲停，輝達聯手SpaceX，太空AI商機全面引爆？永豐明年看53,000點！#華通 #低軌衛星 #台股",
+      "video_id": "nmyjClyeR5o",
+      "youtube_url": "https://www.youtube.com/watch?v=nmyjClyeR5o",
+      "published_at": "2026-12-01T21:49:54+08:00",
+      "duration_seconds": 4036,
+      "duration_minutes": 67.3,
+      "public_video": {
+        "availability": "public",
+        "verified_by": "yt-dlp public metadata (2026.03.17)",
+        "verified_at": "2026-12-20"
+      },
+      "episode_qa": {
+        "status": "PROVISIONAL",
+        "reasons": [
+          "UNSUPPORTED_PERSON_ATTRIBUTION",
+          "UNSUPPORTED_SECURITY_CODE"
+        ],
+        "bound_citations": 38
+      },
+      "article_reference": {
+        "number": 13,
+        "anchor": "#ref-13"
+      },
+      "security_index_tickers": [
+        "2313"
+      ],
+      "editorial_clauses": [
+        "c13",
+        "c31"
+      ],
+      "cited_in_editorial": true
+    }
+  ],
+  "multi_ticker_topic_index": {
+    "security_index_schema_version": null,
+    "security_index_reconciliation": null,
+    "security_index_rows": [
+      {
+        "market": "TWSE",
+        "ticker": "1303",
+        "name": "南亞",
+        "view_count": 1,
+        "independent_source_count": 1,
+        "independent_voice_count": 1,
+        "relay_count": 0,
+        "has_opposing_views": false,
+        "views": [
+          {
+            "mention_id": "attended-2026-12-01-c29-s1:Dhl1r7282kI",
+            "source_id": "Dhl1r7282kI",
+            "channel": "老王愛說笑",
+            "raw_report_sha": "051676728f57dfa547f51ebf5aef7ba9964b3028c337174ed12ab52fdc2034ab",
+            "citation_numbers": [
+              4,
+              5
+            ],
+            "raw_name": "南亞",
+            "voice": "program_attribution",
+            "speaker": null,
+            "ownership": "unclear",
+            "stance": null,
+            "reason": "《老王不只三分鐘》說南亞週二雖一度回到二十週線，要到週收盤才算確認；它另指出本段反彈中投信連續買超、外資仍賣超，不能把盤面反彈視為各類資金一致回補。。",
+            "horizon": null,
+            "conditions": [],
+            "claim_type": "editorial_provisional",
+            "disposition": "provisional",
+            "identity_via_alias": false,
+            "display_name": "南亞",
+            "stance_label": "週線待確認；投信與外資方向分開"
+          }
+        ]
+      },
+      {
+        "market": "TWSE",
+        "ticker": "2313",
+        "name": "華通",
+        "view_count": 1,
+        "independent_source_count": 1,
+        "independent_voice_count": 1,
+        "relay_count": 0,
+        "has_opposing_views": false,
+        "views": [
+          {
+            "mention_id": "attended-2026-12-01-c31-s1:nmyjClyeR5o",
+            "source_id": "nmyjClyeR5o",
+            "channel": "一綺聊股",
+            "raw_report_sha": "80f05a7c614a10b56571c2da61d04daf3227eeaa6e3b37c0b645ad46200babe1",
+            "citation_numbers": [
+              6,
+              7
+            ],
+            "raw_name": "華通",
+            "voice": "program_attribution",
+            "speaker": null,
+            "ownership": "unclear",
+            "stance": null,
+            "reason": "《一綺聊股》觀察華通跳空站回季線，但說上檔壓力仍在，將持有者的走勢觀察與空手者是否追進分開。。",
+            "horizon": null,
+            "conditions": [],
+            "claim_type": "editorial_provisional",
+            "disposition": "provisional",
+            "identity_via_alias": false,
+            "display_name": "華通",
+            "stance_label": "站回季線但上檔有壓；不等於空手追進"
+          }
+        ]
+      },
+      {
+        "market": "TWSE",
+        "ticker": "2330",
+        "name": "台積電",
+        "view_count": 1,
+        "independent_source_count": 1,
+        "independent_voice_count": 1,
+        "relay_count": 0,
+        "has_opposing_views": false,
+        "views": [
+          {
+            "mention_id": "attended-2026-12-01-c34-s1:meelAUQTzzQ",
+            "source_id": "meelAUQTzzQ",
+            "channel": "股市隱者",
+            "raw_report_sha": "7100381d1813b04ca8fccf680fb1837624afde2cff5add01a8831f29ba071e78",
+            "citation_numbers": [
+              1,
+              2
+            ],
+            "raw_name": "台積電",
+            "voice": "program_attribution",
+            "speaker": null,
+            "ownership": "unclear",
+            "stance": null,
+            "reason": "《股市隱者》以 2024–2026 年持有台積電與 0050 受益為歷史背景；現在是否再增持取決於總比重與未來 AI 相對報酬，不能直接從過去績效延伸。。",
+            "horizon": null,
+            "conditions": [],
+            "claim_type": "editorial_provisional",
+            "disposition": "provisional",
+            "identity_via_alias": false,
+            "display_name": "台積電",
+            "stance_label": "歷史績效非當期看多；高集中持有人先看曝險"
+          }
+        ]
+      },
+      {
+        "market": "TWSE",
+        "ticker": "2344",
+        "name": "華邦電",
+        "view_count": 1,
+        "independent_source_count": 1,
+        "independent_voice_count": 1,
+        "relay_count": 0,
+        "has_opposing_views": false,
+        "views": [
+          {
+            "mention_id": "attended-2026-12-01-c30-s1:Dhl1r7282kI",
+            "source_id": "Dhl1r7282kI",
+            "channel": "老王愛說笑",
+            "raw_report_sha": "051676728f57dfa547f51ebf5aef7ba9964b3028c337174ed12ab52fdc2034ab",
+            "citation_numbers": [
+              10,
+              12
+            ],
+            "raw_name": "華邦店",
+            "voice": "program_attribution",
+            "speaker": null,
+            "ownership": "unclear",
+            "stance": null,
+            "reason": "《老王不只三分鐘》把華邦電進一步反彈的判準放在外資買盤能否延續；它重播的短均線條件是先前節目的回顧，不能寫成今日已確立的新買點。。",
+            "horizon": null,
+            "conditions": [],
+            "claim_type": "editorial_provisional",
+            "disposition": "provisional",
+            "identity_via_alias": false,
+            "display_name": "華邦店〔華邦電 2344〕",
+            "stance_label": "反彈條件：外資續買；先前均線說法是回顧"
+          }
+        ]
+      },
+      {
+        "market": "TWSE",
+        "ticker": "2368",
+        "name": "金像電",
+        "view_count": 2,
+        "independent_source_count": 2,
+        "independent_voice_count": 2,
+        "relay_count": 0,
+        "has_opposing_views": false,
+        "views": [
+          {
+            "mention_id": "attended-2026-12-01-c27-s1:XBpnbx36Qa0",
+            "source_id": "XBpnbx36Qa0",
+            "channel": "雷老闆",
+            "raw_report_sha": "de34ab185065034fc40b15f19391ae8148e04c6b248ad2fe2a40bef8c8404d3a",
+            "citation_numbers": [
+              6
+            ],
+            "raw_name": "金像電",
+            "voice": "program_attribution",
+            "speaker": null,
+            "ownership": "unclear",
+            "stance": null,
+            "reason": "《股市電電電》把金像電從 657 到 1,050 的變化當作低點反彈幅度回算，而非對接下來的報酬給目標價。。",
+            "horizon": null,
+            "conditions": [],
+            "claim_type": "editorial_provisional",
+            "disposition": "provisional",
+            "identity_via_alias": false,
+            "display_name": "金像電",
+            "stance_label": "歷史反彈回算，不是目標價"
+          },
+          {
+            "mention_id": "attended-2026-12-01-c28-s1:I4eZ_qzp9ms",
+            "source_id": "I4eZ_qzp9ms",
+            "channel": "投資明明很簡單",
+            "raw_report_sha": "592941ebbc97f995268da61abff7863ac80407c8f84f1df93f04f8ea7cb54657",
+            "citation_numbers": [
+              9
+            ],
+            "raw_name": "金箱店",
+            "voice": "program_attribution",
+            "speaker": null,
+            "ownership": "unclear",
+            "stance": null,
+            "reason": "《投資明明很簡單》把金像電約 1,050 的反壓用在短線已從低位進場者，認為可適度調節；成本較低且原本按長週期規劃的部位可以續看，並非叫新資金在高位追進。。",
+            "horizon": null,
+            "conditions": [],
+            "claim_type": "editorial_provisional",
+            "disposition": "provisional",
+            "identity_via_alias": false,
+            "display_name": "金箱店〔金像電 2368〕",
+            "stance_label": "已從低位進場者可按週期調節；長週期低成本部位續看"
+          }
+        ]
+      },
+      {
+        "market": "TWSE",
+        "ticker": "2455",
+        "name": "全新",
+        "view_count": 1,
+        "independent_source_count": 1,
+        "independent_voice_count": 1,
+        "relay_count": 0,
+        "has_opposing_views": false,
+        "views": [
+          {
+            "mention_id": "attended-2026-12-01-c08-s1:jPbxN2w5ris",
+            "source_id": "jPbxN2w5ris",
+            "channel": "理財達人秀 EBCmoneyshow",
+            "raw_report_sha": "525f4639c795e7f91968f208a1761acf10379de45851b492b894460d4776fd26",
+            "citation_numbers": [
+              8,
+              9
+            ],
+            "raw_name": "全新",
+            "voice": "program_attribution",
+            "speaker": null,
+            "ownership": "unclear",
+            "stance": null,
+            "reason": "《理財達人秀》觀察全新第三季光電子營收貢獻較以往提高；節目同時把挑戰季線當第一關，沒有把營收組合改善等同於價格已確認。。",
+            "horizon": null,
+            "conditions": [],
+            "claim_type": "editorial_provisional",
+            "disposition": "provisional",
+            "identity_via_alias": false,
+            "display_name": "全新",
+            "stance_label": "營收組合觀察；季線仍是條件"
+          }
+        ]
+      },
+      {
+        "market": "TWSE",
+        "ticker": "3105",
+        "name": "穩懋",
+        "view_count": 1,
+        "independent_source_count": 1,
+        "independent_voice_count": 1,
+        "relay_count": 0,
+        "has_opposing_views": false,
+        "views": [
+          {
+            "mention_id": "attended-2026-12-01-c32-s1:NRZectyc1fo",
+            "source_id": "NRZectyc1fo",
+            "channel": "TVBS財經",
+            "raw_report_sha": "37a6036744b80679438fc86435df47cd368def915e8f9ed2a49bd8e6077bdd96",
+            "citation_numbers": [
+              3,
+              6
+            ],
+            "raw_name": "穩貌",
+            "voice": "program_attribution",
+            "speaker": null,
+            "ownership": "unclear",
+            "stance": null,
+            "reason": "TVBS《財經鈔能力》台股光通訊篇觀察穩懋站上季線、反彈相對強，也提出可能先有回拉；「加碼或了結」是訪談問題，不是已確認的交易動作。。",
+            "horizon": null,
+            "conditions": [],
+            "claim_type": "editorial_provisional",
+            "disposition": "provisional",
+            "identity_via_alias": false,
+            "display_name": "穩貌〔穩懋 3105〕",
+            "stance_label": "反彈相對強但可能拉回；訪談提問不是交易承諾"
+          }
+        ]
+      },
+      {
+        "market": "TWSE",
+        "ticker": "3491",
+        "name": "昇達科",
+        "view_count": 1,
+        "independent_source_count": 1,
+        "independent_voice_count": 1,
+        "relay_count": 0,
+        "has_opposing_views": false,
+        "views": [
+          {
+            "mention_id": "attended-2026-12-01-c33-s1:P_so2cyFOiA",
+            "source_id": "P_so2cyFOiA",
+            "channel": "TVBS財經",
+            "raw_report_sha": "289453ae3847913b330385e209c0f3fe6898cf262d0de5dd008727198997e996",
+            "citation_numbers": [
+              21
+            ],
+            "raw_name": "深達科",
+            "voice": "program_attribution",
+            "speaker": null,
+            "ownership": "unclear",
+            "stance": null,
+            "reason": "TVBS《財經鈔能力》台股大盤篇說昇達科短線已漲多、接近約 1,700 元的缺口；討論把已有獲利者的調節與等待週線量縮的做法分開，而不是給出無條件買進。。",
+            "horizon": null,
+            "conditions": [],
+            "claim_type": "editorial_provisional",
+            "disposition": "provisional",
+            "identity_via_alias": false,
+            "display_name": "深達科〔昇達科 3491〕",
+            "stance_label": "近缺口短線有壓；持有者調節與空手等待分開"
+          }
+        ]
+      },
+      {
+        "market": "US",
+        "ticker": "AMZN",
+        "name": "Amazon.com, Inc.",
+        "view_count": 1,
+        "independent_source_count": 0,
+        "independent_voice_count": 0,
+        "relay_count": 1,
+        "has_opposing_views": false,
+        "views": [
+          {
+            "mention_id": "attended-2026-12-01-c35-s1:NjscSlMhaVE",
+            "source_id": "NjscSlMhaVE",
+            "channel": "视野环球财经",
+            "raw_report_sha": "da6d85d41e73c18476fcb01e1aba05c75d99ca9d97a6c2c7f12ef1b906595e71",
+            "citation_numbers": [
+              5
+            ],
+            "raw_name": "亞馬遜",
+            "voice": "relay",
+            "speaker": null,
+            "ownership": "third_party",
+            "stance": null,
+            "reason": "《视野环球财经》轉述亞馬遜研議對外出售自研 AI 晶片、另推 AI 文件應用；前者是晶片市場的可能變化，後者是應用競爭，不能當成已實現營收。。",
+            "horizon": null,
+            "conditions": [],
+            "claim_type": "editorial_provisional",
+            "disposition": "provisional",
+            "identity_via_alias": false,
+            "display_name": "亞馬遜〔Amazon.com, Inc. AMZN〕",
+            "stance_label": "轉述兩項可能催化，非已實現營收"
+          }
+        ]
+      },
+      {
+        "market": "US",
+        "ticker": "GOOGL",
+        "name": "Alphabet Inc.",
+        "view_count": 1,
+        "independent_source_count": 1,
+        "independent_voice_count": 1,
+        "relay_count": 0,
+        "has_opposing_views": false,
+        "views": [
+          {
+            "mention_id": "attended-2026-12-01-c36-s1:X4N4VtQB6yY",
+            "source_id": "X4N4VtQB6yY",
+            "channel": "TradingKey 美股財經",
+            "raw_report_sha": "bd8ab8d559c445bd5f84db27436022f88b93c8d042b920ffe9381486d11c670a",
+            "citation_numbers": [
+              2
+            ],
+            "raw_name": "Google",
+            "voice": "program_attribution",
+            "speaker": null,
+            "ownership": "unclear",
+            "stance": null,
+            "reason": "TradingKey 對 Google 的估值示算，以搜尋變現較慢、雲端算力成本較高為前提；比較的是 EPS 改變時的估值敏感度，不是下修公司正式指引。。",
+            "horizon": null,
+            "conditions": [],
+            "claim_type": "editorial_provisional",
+            "disposition": "provisional",
+            "identity_via_alias": false,
+            "display_name": "Google〔Alphabet Inc. GOOGL〕",
+            "stance_label": "條件式估值敏感度，非公司指引"
+          }
+        ]
+      }
+    ],
+    "topic_sections": [
+      {
+        "kind": "synthesis",
+        "title": "反彈之後，還有三件事要分開看",
+        "clause_ids": [
+          "c01"
+        ],
+        "clause_count": 1,
+        "programs": [
+          "游庭皓的財經皓角",
+          "视野环球财经",
+          "美投侃新闻",
+          "TradingKey 美股財經"
+        ],
+        "clauses": [
+          {
+            "clause_id": "c01",
+            "text": "台美股的反彈要分三層確認：價格有沒有回到關鍵位置、上漲有沒有擴散、企業能否把新增需求變成獲利。《早晨財經速解讀》與《视野环球财经》提醒前兩層未必同步；《美投侃新闻》與 TradingKey 的 Google 專題則把技術進展和實際變現分開。。",
+            "bindings": [
+              {
+                "source_id": "acf1fFhWSkQ",
+                "citation_numbers": [
+                  1
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "游庭皓的財經皓角"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "年線",
+                  "有難度"
+                ]
+              },
+              {
+                "source_id": "NjscSlMhaVE",
+                "citation_numbers": [
+                  1
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "视野环球财经"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "標普的廣度開始變差"
+                ]
+              },
+              {
+                "source_id": "LK3gHKi5wzw",
+                "citation_numbers": [
+                  2
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "美投侃新闻"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "沒有透露具體的用戶數和市場份額"
+                ]
+              },
+              {
+                "source_id": "X4N4VtQB6yY",
+                "citation_numbers": [
+                  2
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "TradingKey 美股財經"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "交不交得出來",
+                  "付完算利成本"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c01"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          }
+        ]
+      },
+      {
+        "kind": "market",
+        "title": "台股｜反彈有力，不等於反轉已確認",
+        "clause_ids": [
+          "c02",
+          "c03",
+          "c04",
+          "c05",
+          "c06",
+          "c07"
+        ],
+        "clause_count": 6,
+        "programs": [
+          "游庭皓的財經皓角",
+          "理財達人秀 EBCmoneyshow",
+          "雷老闆",
+          "郭哲榮分析師-摩爾證券投顧",
+          "謝晨彥分析師-摩爾證券投顧",
+          "TVBS財經"
+        ],
+        "clauses": [
+          {
+            "clause_id": "c02",
+            "text": "《早晨財經速解讀》說標普反彈站回年線，但費半即使大幅回升，先前的頭部也未消失；標普與半導體不宜用同一個 V 轉判準。。",
+            "bindings": [
+              {
+                "source_id": "acf1fFhWSkQ",
+                "citation_numbers": [
+                  1
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "游庭皓的財經皓角"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "標普拍指數還佔回了年線",
+                  "有難度"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c02"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          },
+          {
+            "clause_id": "c03",
+            "text": "《理財達人秀》觀察到外資連兩日回補，卻仍提醒銀根沒有鬆；回補個股和融資環境改善是兩件事。。",
+            "bindings": [
+              {
+                "source_id": "jPbxN2w5ris",
+                "citation_numbers": [
+                  1,
+                  3
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "理財達人秀 EBCmoneyshow"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "連續兩天外資買超",
+                  "銀根沒有鬆"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c03"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          },
+          {
+            "clause_id": "c04",
+            "text": "《股市電電電》提醒，連續開高且回落後又被拉起，讓空手的人很難等到自己的進場位置；行情回升與持有人是否已恢復信心要分開。。",
+            "bindings": [
+              {
+                "source_id": "XBpnbx36Qa0",
+                "citation_numbers": [
+                  11,
+                  17
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "雷老闆"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "每天都開高",
+                  "尾盤又拉",
+                  "是行情恢復還是心理恢復"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c04"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          },
+          {
+            "clause_id": "c05",
+            "text": "郭哲榮分析師頻道的節目把低點至今的大幅回升放在偏多敘事中；《股市電電電》則區分行情回升與信心恢復，兩者不是在用同一種確認標準。。",
+            "bindings": [
+              {
+                "source_id": "JOFPiildKrs",
+                "citation_numbers": [
+                  1
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "郭哲榮分析師-摩爾證券投顧"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "V型反轉",
+                  "漲6800點",
+                  "多頭"
+                ]
+              },
+              {
+                "source_id": "XBpnbx36Qa0",
+                "citation_numbers": [
+                  17
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "雷老闆"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "是行情恢復還是心理恢復"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c05"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          },
+          {
+            "clause_id": "c06",
+            "text": "《鐵板神授》用三個可分開查證的條件看小型股跑在大型股前面的行情：成交量能否增溫、融資是否增得太快、外資買超能否延續；不只看漲停家數。。",
+            "bindings": [
+              {
+                "source_id": "eTifMjAQXgs",
+                "citation_numbers": [
+                  1
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "謝晨彥分析師-摩爾證券投顧"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "小股開始狂飆",
+                  "成交量能不能持續的增溫",
+                  "融資增加的速度",
+                  "買超能不能持續"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c06"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          },
+          {
+            "clause_id": "c07",
+            "text": "TVBS《財經鈔能力》台股大盤篇仍看震盪後上行的機會，但把 42,000–43,000 點附近當短線壓力，認為年底 45,000 點過於樂觀。這與把低點已過直接等同大漲目標不同。。",
+            "bindings": [
+              {
+                "source_id": "P_so2cyFOiA",
+                "citation_numbers": [
+                  2
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "TVBS財經"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "短線上在4萬24萬3",
+                  "震盪",
+                  "年底到4萬五我覺得這個有一點過度樂觀"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c07"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          }
+        ]
+      },
+      {
+        "kind": "industry",
+        "title": "台股產業｜題材擴散後，回到營收與供應證據",
+        "clause_ids": [
+          "c08",
+          "c09",
+          "c10",
+          "c11",
+          "c12",
+          "c13",
+          "c14"
+        ],
+        "clause_count": 7,
+        "programs": [
+          "理財達人秀 EBCmoneyshow",
+          "投資明明很簡單",
+          "老王愛說笑",
+          "股市擺渡人",
+          "一綺聊股",
+          "財報狗"
+        ],
+        "clauses": [
+          {
+            "clause_id": "c08",
+            "text": "《理財達人秀》觀察全新第三季光電子營收貢獻較以往提高；節目同時把挑戰季線當第一關，沒有把營收組合改善等同於價格已確認。。",
+            "bindings": [
+              {
+                "source_id": "jPbxN2w5ris",
+                "citation_numbers": [
+                  8,
+                  9
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "理財達人秀 EBCmoneyshow"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "全新",
+                  "光電子的營收貢獻度",
+                  "全新",
+                  "第一關"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c08",
+              "attended-2026-12-01-c08-s1"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          },
+          {
+            "clause_id": "c09",
+            "text": "《理財達人秀》討論低軌衛星題材可能外溢到 CPO、材料及封測，把合併協同當成要追問的情境，不是已兌現收入。。",
+            "bindings": [
+              {
+                "source_id": "jPbxN2w5ris",
+                "citation_numbers": [
+                  2,
+                  28
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "理財達人秀 EBCmoneyshow"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "低軌衛星",
+                  "擴散到CPO",
+                  "擴散到材料",
+                  "重效能不能"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c09"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          },
+          {
+            "clause_id": "c10",
+            "text": "《投資明明很簡單》從昇達科、華通等先動的低軌標的，轉向觀察資金是否在十二月中前向其他個股擴散；節目明說不要把四、五月的大幅單股漲幅照套到這一波。。",
+            "bindings": [
+              {
+                "source_id": "I4eZ_qzp9ms",
+                "citation_numbers": [
+                  1
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "投資明明很簡單"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "華通",
+                  "資金開始出現了擴散",
+                  "黃金兩週"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c10"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          },
+          {
+            "clause_id": "c11",
+            "text": "《老王不只三分鐘》觀察面板股反彈時，仍把下一道均線與籌碼變化當確認條件；台玻、富喬則另看外資是否回補，兩組標的不能共用同一個反彈理由。。",
+            "bindings": [
+              {
+                "source_id": "Dhl1r7282kI",
+                "citation_numbers": [
+                  8,
+                  9
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "老王愛說笑"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "外資回來買超台播富橋",
+                  "群創最近有個明顯的反彈",
+                  "能不能突破"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c11"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          },
+          {
+            "clause_id": "c12",
+            "text": "《股市擺渡人》把華通連續漲停放在低軌題材盤面中，也用先前低位與反彈後不追的例子區分價格位置；節目回顧過去說法，未把過去的價格當成現在的交易條件。。",
+            "bindings": [
+              {
+                "source_id": "lzyzMobjTp8",
+                "citation_numbers": [
+                  3,
+                  11
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "股市擺渡人"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "華通也是連續的漲停",
+                  "相當低的位置",
+                  "漲上來我說不要追"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c12"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          },
+          {
+            "clause_id": "c13",
+            "text": "《一綺聊股》提醒題材與EPS、營收實際貢獻可能隔著時間；節目說可能到明、後年才較看得出來，不能把跌深反彈當作獲利已跟上。。",
+            "bindings": [
+              {
+                "source_id": "nmyjClyeR5o",
+                "citation_numbers": [
+                  29
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "一綺聊股"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "EPS真的跟上來",
+                  "明年或是後年",
+                  "營收貢獻"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c13"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          },
+          {
+            "clause_id": "c14",
+            "text": "《財報狗》美銀會議摘報保留了公司對 CPO 客戶曝險的原話：公司說應超過三家，但未公開客戶或專案。僅憑本集可綁定的引文不能確認獲利、量產期或營收目標。。",
+            "bindings": [
+              {
+                "source_id": "lzw0i5eWsww",
+                "citation_numbers": [
+                  1
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "財報狗"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "customerexposure",
+                  "itshouldbemorethanthree",
+                  "atlibertytodiscuss"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c14"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          }
+        ]
+      },
+      {
+        "kind": "market",
+        "title": "美股｜指數回升，廣度與事件風險另看",
+        "clause_ids": [
+          "c15",
+          "c16",
+          "c17"
+        ],
+        "clause_count": 3,
+        "programs": [
+          "謝晨彥分析師-摩爾證券投顧",
+          "视野环球财经",
+          "阳光财经"
+        ],
+        "clauses": [
+          {
+            "clause_id": "c15",
+            "text": "《鐵板神授》列出非農與失業率為下一個檢查點；節目所報就業與失業率數字是發布前預估，不是已公告值。。",
+            "bindings": [
+              {
+                "source_id": "eTifMjAQXgs",
+                "citation_numbers": [
+                  16
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "謝晨彥分析師-摩爾證券投顧"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "非農的數據",
+                  "現在預估",
+                  "禮拜五還沒公佈"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c15"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          },
+          {
+            "clause_id": "c16",
+            "text": "《视野环球财经》指出科技股推升指數時，標普成分股上漲少於下跌；它把對沖基金的資金可能擴散到更多板塊視為十二月行情的條件，而不是已全面回補。。",
+            "bindings": [
+              {
+                "source_id": "NjscSlMhaVE",
+                "citation_numbers": [
+                  1,
+                  2
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "视野环球财经"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "標普的廣度開始變差",
+                  "310支個股下跌",
+                  "要是這個星期繼續向更多的板塊擴散去加倉"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c16"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          },
+          {
+            "clause_id": "c17",
+            "text": "《阳光财经》用標普十一月月線長下影、月底反彈來比對歷史，但也指出全月仍跌；這是月線趨勢判讀，不能替代《视野环球财经》對單日廣度的檢查。。",
+            "bindings": [
+              {
+                "source_id": "VHOi39mn2Ik",
+                "citation_numbers": [
+                  1
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "阳光财经"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "長下影線",
+                  "整個月的跌幅"
+                ]
+              },
+              {
+                "source_id": "NjscSlMhaVE",
+                "citation_numbers": [
+                  1
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "视野环球财经"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "標普的廣度開始變差"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c17"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          }
+        ]
+      },
+      {
+        "kind": "industry",
+        "title": "AI｜出口政策、採購與變現是不同驗證",
+        "clause_ids": [
+          "c18",
+          "c19",
+          "c20",
+          "c21",
+          "c22",
+          "c23"
+        ],
+        "clause_count": 6,
+        "programs": [
+          "游庭皓的財經皓角",
+          "TVBS財經",
+          "美投侃新闻",
+          "貝拉聊財經",
+          "TradingKey 美股財經"
+        ],
+        "clauses": [
+          {
+            "clause_id": "c18",
+            "text": "《早晨財經速解讀》把輝達接受問詢的焦點放在晶片出口管制、合規與國安；節目說確切時間未確認，不把反彈當成監管疑慮已解除。。",
+            "bindings": [
+              {
+                "source_id": "acf1fFhWSkQ",
+                "citation_numbers": [
+                  4
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "游庭皓的財經皓角"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "出口管制",
+                  "確切時間尚未確認"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c18"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          },
+          {
+            "clause_id": "c19",
+            "text": "《早晨財經速解讀》用假設說明長鞭效應：終端實際需求若增一成，採購與產能可能逐級放大；節目的數字是例子，不是對實際訂單或產能的預測。。",
+            "bindings": [
+              {
+                "source_id": "acf1fFhWSkQ",
+                "citation_numbers": [
+                  5
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "游庭皓的財經皓角"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "假設",
+                  "中端實際需求增加10%",
+                  "採購訂單"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c19"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          },
+          {
+            "clause_id": "c20",
+            "text": "TVBS《錢進華爾街》把晶片出口政策與 AI 供應鏈價格修復分開：即使跌深反彈，也不代表先前主張的放寬出口會重新出現。這是節目預判，不是聽證結果。。",
+            "bindings": [
+              {
+                "source_id": "--bwYISiYYs",
+                "citation_numbers": [
+                  1
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "TVBS財經"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "放寬出口",
+                  "不會再出現",
+                  "疊升反彈"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c20"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          },
+          {
+            "clause_id": "c21",
+            "text": "《美投侃新闻》用 TPU、資料中心、模型與應用共同迭代說明 Google 的整合優勢，同一段也提醒發布者沒有揭露具體使用者數和份額；模型追上不等於市佔已翻轉。。",
+            "bindings": [
+              {
+                "source_id": "LK3gHKi5wzw",
+                "citation_numbers": [
+                  2
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "美投侃新闻"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "TPU芯片數據中心",
+                  "沒有透露具體的用戶數和市場份額"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c21"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          },
+          {
+            "clause_id": "c22",
+            "text": "《貝拉聊財經》指出，若模型需求放慢或每次推論所需算力下降，提早簽下的大額算力合約可能從優勢變成負擔；資料中心維護與租約不會隨用量變少而自動消失。。",
+            "bindings": [
+              {
+                "source_id": "B3zbdAXLbXY",
+                "citation_numbers": [
+                  6
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "貝拉聊財經"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "如果需求放緩",
+                  "模型推理成本下降",
+                  "租賃合同也不會"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c22"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          },
+          {
+            "clause_id": "c23",
+            "text": "TradingKey 不把 Google 模型回升或新合約視為變現已完成；它要求看合約能否交付、扣完算力成本還留多少利潤，並將單季自由現金流和過去十二個月分開。。",
+            "bindings": [
+              {
+                "source_id": "X4N4VtQB6yY",
+                "citation_numbers": [
+                  2
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "TradingKey 美股財經"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "交不交得出來",
+                  "付完算利成本",
+                  "過去12個月的自由現金流"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c23"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          }
+        ]
+      },
+      {
+        "kind": "methods",
+        "title": "方法｜按持有週期、資金重疊與可支用性決定",
+        "clause_ids": [
+          "c24",
+          "c25",
+          "c26"
+        ],
+        "clause_count": 3,
+        "programs": [
+          "股市隱者",
+          "老李玩钱",
+          "玩股網楚狂人"
+        ],
+        "clauses": [
+          {
+            "clause_id": "c24",
+            "text": "《股市隱者》提醒，已有大量 0050 與台積電的投資人要先查持股重疊，而不是數 ETF 裡有幾檔；把部分資產移到美股也不保證分散，若仍集中費半、科技或槓桿商品，因子曝險可能保留。。",
+            "bindings": [
+              {
+                "source_id": "meelAUQTzzQ",
+                "citation_numbers": [
+                  1,
+                  2
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "股市隱者"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "不是檔數的問題",
+                  "集中度更高",
+                  "台積電跟0650都已經很多",
+                  "不是再去買沸城半導體",
+                  "多元化的分散投資"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c24"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          },
+          {
+            "clause_id": "c25",
+            "text": "《老李玩钱》則主張用大盤 ETF 取代持續挑個股，並舉短債配大盤基金的轉述作配置例子。與《股市隱者》並讀，大盤 ETF 可降低個股選擇負擔，但是否降低既有科技曝險仍須看成分。。",
+            "bindings": [
+              {
+                "source_id": "iZCWYkTOWhc",
+                "citation_numbers": [
+                  2,
+                  7
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "老李玩钱"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "大盤的ETF",
+                  "短期政府債券",
+                  "指數基金"
+                ]
+              },
+              {
+                "source_id": "meelAUQTzzQ",
+                "citation_numbers": [
+                  11
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "股市隱者"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "它有三層來自於資訊科技"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c25"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          },
+          {
+            "clause_id": "c26",
+            "text": "《就是愛玩股》把接近退休且資金剛好夠用的人另列一類：先降槓桿、把未來兩三年的生活費放在較低波動的工具；自住房若不打算出售、換小或出租變現，不應直接算入可支用的退休本金。。",
+            "bindings": [
+              {
+                "source_id": "AW-tqsBOtyo",
+                "citation_numbers": [
+                  3,
+                  10
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "玩股網楚狂人"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "剛剛好夠用",
+                  "槓桿要先降下來",
+                  "兩三年要拿出來生活的錢",
+                  "自住房先不要算進去你的退休本金"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c26"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          }
+        ]
+      },
+      {
+        "kind": "securities",
+        "title": "個股觀點｜各來源的理由、期間與前提",
+        "clause_ids": [
+          "c27",
+          "c28",
+          "c29",
+          "c30",
+          "c31",
+          "c32",
+          "c33",
+          "c34",
+          "c35",
+          "c36"
+        ],
+        "clause_count": 10,
+        "programs": [
+          "雷老闆",
+          "投資明明很簡單",
+          "老王愛說笑",
+          "一綺聊股",
+          "TVBS財經",
+          "股市隱者",
+          "视野环球财经",
+          "TradingKey 美股財經"
+        ],
+        "clauses": [
+          {
+            "clause_id": "c27",
+            "text": "《股市電電電》把金像電從 657 到 1,050 的變化當作低點反彈幅度回算，而非對接下來的報酬給目標價。。",
+            "bindings": [
+              {
+                "source_id": "XBpnbx36Qa0",
+                "citation_numbers": [
+                  6
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "雷老闆"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "金像電",
+                  "1050除以最低點657"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c27",
+              "attended-2026-12-01-c27-s1"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          },
+          {
+            "clause_id": "c28",
+            "text": "《投資明明很簡單》把金像電約 1,050 的反壓用在短線已從低位進場者，認為可適度調節；成本較低且原本按長週期規劃的部位可以續看，並非叫新資金在高位追進。。",
+            "bindings": [
+              {
+                "source_id": "I4eZ_qzp9ms",
+                "citation_numbers": [
+                  9
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "投資明明很簡單"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "1050反壓",
+                  "稍微做一下調節",
+                  "取決於你的操作的週期"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c28",
+              "attended-2026-12-01-c28-s1"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          },
+          {
+            "clause_id": "c29",
+            "text": "《老王不只三分鐘》說南亞週二雖一度回到二十週線，要到週收盤才算確認；它另指出本段反彈中投信連續買超、外資仍賣超，不能把盤面反彈視為各類資金一致回補。。",
+            "bindings": [
+              {
+                "source_id": "Dhl1r7282kI",
+                "citation_numbers": [
+                  4,
+                  5
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "老王愛說笑"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "南亞已經站回來20週均線",
+                  "最後可以順利的收20週均線",
+                  "南亞",
+                  "外資是持續賣超",
+                  "連續四天買超"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c29",
+              "attended-2026-12-01-c29-s1"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          },
+          {
+            "clause_id": "c30",
+            "text": "《老王不只三分鐘》把華邦電進一步反彈的判準放在外資買盤能否延續；它重播的短均線條件是先前節目的回顧，不能寫成今日已確立的新買點。。",
+            "bindings": [
+              {
+                "source_id": "Dhl1r7282kI",
+                "citation_numbers": [
+                  10,
+                  12
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "老王愛說笑"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "華邦店",
+                  "上禮拜五的節目",
+                  "持續守住這兩條短軍線",
+                  "外資連續三天買超",
+                  "還有反彈的高點"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c30",
+              "attended-2026-12-01-c30-s1"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          },
+          {
+            "clause_id": "c31",
+            "text": "《一綺聊股》觀察華通跳空站回季線，但說上檔壓力仍在，將持有者的走勢觀察與空手者是否追進分開。。",
+            "bindings": [
+              {
+                "source_id": "nmyjClyeR5o",
+                "citation_numbers": [
+                  6,
+                  7
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "一綺聊股"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "華通",
+                  "跳空戰上季限",
+                  "上面的壓力當然還是存在",
+                  "空手的"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c31",
+              "attended-2026-12-01-c31-s1"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          },
+          {
+            "clause_id": "c32",
+            "text": "TVBS《財經鈔能力》台股光通訊篇觀察穩懋站上季線、反彈相對強，也提出可能先有回拉；「加碼或了結」是訪談問題，不是已確認的交易動作。。",
+            "bindings": [
+              {
+                "source_id": "NRZectyc1fo",
+                "citation_numbers": [
+                  3,
+                  6
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "TVBS財經"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "穩貌",
+                  "再去加碼嗎",
+                  "還是會一波拉回",
+                  "3105的文貌",
+                  "站上的季限"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c32",
+              "attended-2026-12-01-c32-s1"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          },
+          {
+            "clause_id": "c33",
+            "text": "TVBS《財經鈔能力》台股大盤篇說昇達科短線已漲多、接近約 1,700 元的缺口；討論把已有獲利者的調節與等待週線量縮的做法分開，而不是給出無條件買進。。",
+            "bindings": [
+              {
+                "source_id": "P_so2cyFOiA",
+                "citation_numbers": [
+                  21
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "TVBS財經"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "3491的深達科",
+                  "周線",
+                  "有獲利應該先跑一趟",
+                  "1700元左右"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c33",
+              "attended-2026-12-01-c33-s1"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          },
+          {
+            "clause_id": "c34",
+            "text": "《股市隱者》以 2024–2026 年持有台積電與 0050 受益為歷史背景；現在是否再增持取決於總比重與未來 AI 相對報酬，不能直接從過去績效延伸。。",
+            "bindings": [
+              {
+                "source_id": "meelAUQTzzQ",
+                "citation_numbers": [
+                  1,
+                  2
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "股市隱者"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "如果你本身就已經是很多50跟台積電",
+                  "2024年到2026年如果你有台積電",
+                  "未來這兩三年"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c34",
+              "attended-2026-12-01-c34-s1"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          },
+          {
+            "clause_id": "c35",
+            "text": "《视野环球财经》轉述亞馬遜研議對外出售自研 AI 晶片、另推 AI 文件應用；前者是晶片市場的可能變化，後者是應用競爭，不能當成已實現營收。。",
+            "bindings": [
+              {
+                "source_id": "NjscSlMhaVE",
+                "citation_numbers": [
+                  5
+                ],
+                "actor": {
+                  "kind": "relay",
+                  "label": "视野环球财经"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "亞馬遜正在推動",
+                  "出售他自主研發的AI芯片",
+                  "和微軟展開了"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c35",
+              "attended-2026-12-01-c35-s1"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          },
+          {
+            "clause_id": "c36",
+            "text": "TradingKey 對 Google 的估值示算，以搜尋變現較慢、雲端算力成本較高為前提；比較的是 EPS 改變時的估值敏感度，不是下修公司正式指引。。",
+            "bindings": [
+              {
+                "source_id": "X4N4VtQB6yY",
+                "citation_numbers": [
+                  2
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "TradingKey 美股財經"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "如果搜尋變現比預期慢",
+                  "雲端的算利成本又更高",
+                  "本一比"
+                ]
+              }
+            ],
+            "claim_refs": [
+              "attended-2026-12-01-c36",
+              "attended-2026-12-01-c36-s1"
+            ],
+            "verification": {
+              "verdict": "SUPPORTED",
+              "note": "Parent self-check; not independent review."
+            }
+          }
+        ]
+      }
+    ],
+    "program_index": [
+      {
+        "program": "TradingKey 美股財經",
+        "program_key": "program:tradingkey 美股財經",
+        "original_program_date": "Unknown",
+        "accepted_claim_count": 0,
+        "canonical_ticker_count": 0,
+        "l4_status": "interpreted 0/1; failed 1; unknown 0",
+        "program_anchor": "program-da6171c55219",
+        "lineage_source_slug": "src_X4N4VtQB6yY",
+        "upload_count": 1
+      },
+      {
+        "program": "TVBS財經",
+        "program_key": "program:tvbs財經",
+        "original_program_date": "2026-12-01",
+        "accepted_claim_count": 0,
+        "canonical_ticker_count": 0,
+        "l4_status": "interpreted 0/3; failed 3; unknown 0",
+        "program_anchor": "program-6d51dd495a99",
+        "lineage_source_slug": "src_NRZectyc1fo",
+        "upload_count": 3
+      },
+      {
+        "program": "一綺聊股",
+        "program_key": "program:一綺聊股",
+        "original_program_date": "Unknown",
+        "accepted_claim_count": 0,
+        "canonical_ticker_count": 0,
+        "l4_status": "interpreted 0/1; failed 1; unknown 0",
+        "program_anchor": "program-26d6118c942c",
+        "lineage_source_slug": "src_nmyjClyeR5o",
+        "upload_count": 1
+      },
+      {
+        "program": "投資明明很簡單",
+        "program_key": "program:投資明明很簡單",
+        "original_program_date": "2026-12-01",
+        "accepted_claim_count": 0,
+        "canonical_ticker_count": 0,
+        "l4_status": "interpreted 0/1; failed 1; unknown 0",
+        "program_anchor": "program-4c2d4396eb73",
+        "lineage_source_slug": "src_I4eZ_qzp9ms",
+        "upload_count": 1
+      },
+      {
+        "program": "游庭皓的財經皓角",
+        "program_key": "program:游庭皓的財經皓角",
+        "original_program_date": "2026-12-01",
+        "accepted_claim_count": 0,
+        "canonical_ticker_count": 0,
+        "l4_status": "interpreted 0/1; failed 1; unknown 0",
+        "program_anchor": "program-d632a82d8b04",
+        "lineage_source_slug": "src_acf1fFhWSkQ",
+        "upload_count": 1
+      },
+      {
+        "program": "玩股網楚狂人",
+        "program_key": "program:玩股網楚狂人",
+        "original_program_date": "2026-12-01",
+        "accepted_claim_count": 0,
+        "canonical_ticker_count": 0,
+        "l4_status": "interpreted 0/1; failed 1; unknown 0",
+        "program_anchor": "program-484b11464fd5",
+        "lineage_source_slug": "src_AW-tqsBOtyo",
+        "upload_count": 1
+      },
+      {
+        "program": "理財達人秀 EBCmoneyshow",
+        "program_key": "program:理財達人秀 ebcmoneyshow",
+        "original_program_date": "2026-12-01",
+        "accepted_claim_count": 0,
+        "canonical_ticker_count": 0,
+        "l4_status": "interpreted 0/1; failed 1; unknown 0",
+        "program_anchor": "program-03173925b0db",
+        "lineage_source_slug": "src_jPbxN2w5ris",
+        "upload_count": 1
+      },
+      {
+        "program": "美投侃新闻",
+        "program_key": "program:美投侃新闻",
+        "original_program_date": "Unknown",
+        "accepted_claim_count": 0,
+        "canonical_ticker_count": 0,
+        "l4_status": "interpreted 0/1; failed 1; unknown 0",
+        "program_anchor": "program-0885eabf0d04",
+        "lineage_source_slug": "src_LK3gHKi5wzw",
+        "upload_count": 1
+      },
+      {
+        "program": "老李玩钱",
+        "program_key": "program:老李玩钱",
+        "original_program_date": "Unknown",
+        "accepted_claim_count": 0,
+        "canonical_ticker_count": 0,
+        "l4_status": "interpreted 0/1; failed 1; unknown 0",
+        "program_anchor": "program-2a0cbbe1db72",
+        "lineage_source_slug": "src_iZCWYkTOWhc",
+        "upload_count": 1
+      },
+      {
+        "program": "老王愛說笑",
+        "program_key": "program:老王愛說笑",
+        "original_program_date": "2026-12-01",
+        "accepted_claim_count": 0,
+        "canonical_ticker_count": 0,
+        "l4_status": "interpreted 0/1; failed 1; unknown 0",
+        "program_anchor": "program-e91ede30084c",
+        "lineage_source_slug": "src_Dhl1r7282kI",
+        "upload_count": 1
+      },
+      {
+        "program": "股市擺渡人",
+        "program_key": "program:股市擺渡人",
+        "original_program_date": "2026-12-01",
+        "accepted_claim_count": 0,
+        "canonical_ticker_count": 0,
+        "l4_status": "interpreted 0/1; failed 1; unknown 0",
+        "program_anchor": "program-1b466ab25686",
+        "lineage_source_slug": "src_lzyzMobjTp8",
+        "upload_count": 1
+      },
+      {
+        "program": "股市隱者",
+        "program_key": "program:股市隱者",
+        "original_program_date": "Unknown",
+        "accepted_claim_count": 0,
+        "canonical_ticker_count": 0,
+        "l4_status": "interpreted 0/1; failed 1; unknown 0",
+        "program_anchor": "program-21772eaccefb",
+        "lineage_source_slug": "src_meelAUQTzzQ",
+        "upload_count": 1
+      },
+      {
+        "program": "视野环球财经",
+        "program_key": "program:视野环球财经",
+        "original_program_date": "Unknown",
+        "accepted_claim_count": 0,
+        "canonical_ticker_count": 0,
+        "l4_status": "interpreted 0/1; failed 1; unknown 0",
+        "program_anchor": "program-04a40814d78c",
+        "lineage_source_slug": "src_NjscSlMhaVE",
+        "upload_count": 1
+      },
+      {
+        "program": "謝晨彥分析師-摩爾證券投顧",
+        "program_key": "program:謝晨彥分析師-摩爾證券投顧",
+        "original_program_date": "Unknown",
+        "accepted_claim_count": 0,
+        "canonical_ticker_count": 0,
+        "l4_status": "interpreted 0/1; failed 1; unknown 0",
+        "program_anchor": "program-483fed30b932",
+        "lineage_source_slug": "src_eTifMjAQXgs",
+        "upload_count": 1
+      },
+      {
+        "program": "貝拉聊財經",
+        "program_key": "program:貝拉聊財經",
+        "original_program_date": "Unknown",
+        "accepted_claim_count": 0,
+        "canonical_ticker_count": 0,
+        "l4_status": "interpreted 0/1; failed 1; unknown 0",
+        "program_anchor": "program-bcc41a269f5a",
+        "lineage_source_slug": "src_B3zbdAXLbXY",
+        "upload_count": 1
+      },
+      {
+        "program": "財報狗",
+        "program_key": "program:財報狗",
+        "original_program_date": "Unknown",
+        "accepted_claim_count": 0,
+        "canonical_ticker_count": 0,
+        "l4_status": "interpreted 0/1; failed 1; unknown 0",
+        "program_anchor": "program-5bc3b6c3e964",
+        "lineage_source_slug": "src_lzw0i5eWsww",
+        "upload_count": 1
+      },
+      {
+        "program": "郭哲榮分析師-摩爾證券投顧",
+        "program_key": "program:郭哲榮分析師-摩爾證券投顧",
+        "original_program_date": "2026-12-01",
+        "accepted_claim_count": 0,
+        "canonical_ticker_count": 0,
+        "l4_status": "interpreted 0/1; failed 1; unknown 0",
+        "program_anchor": "program-dc8dc2506b10",
+        "lineage_source_slug": "src_JOFPiildKrs",
+        "upload_count": 1
+      },
+      {
+        "program": "阳光财经",
+        "program_key": "program:阳光财经",
+        "original_program_date": "2026-11-30",
+        "accepted_claim_count": 0,
+        "canonical_ticker_count": 0,
+        "l4_status": "interpreted 0/1; failed 1; unknown 0",
+        "program_anchor": "program-58370fbbd6d2",
+        "lineage_source_slug": "src_VHOi39mn2Ik",
+        "upload_count": 1
+      },
+      {
+        "program": "雷老闆",
+        "program_key": "program:雷老闆",
+        "original_program_date": "2026-12-01",
+        "accepted_claim_count": 0,
+        "canonical_ticker_count": 0,
+        "l4_status": "interpreted 0/1; failed 1; unknown 0",
+        "program_anchor": "program-433f78ddd070",
+        "lineage_source_slug": "src_XBpnbx36Qa0",
+        "upload_count": 1
+      }
+    ]
+  },
+  "deep_dive": {
+    "kind": "ticker",
+    "ticker": "2330",
+    "name": "台積電",
+    "market": "TWSE",
+    "title": "台積電（2330）：四位節目觀點的目標價與集中度之爭",
+    "why_most_debated": "Selected as the most-debated single ticker in this edition: 4 programs give direct TSMC viewpoints (謝晨彥, 股市隱者, 郭哲榮, 理財達人秀), spanning bullish targets (3,000–3,500) and concentration/trim risk. Google has 3 direct program views; NVIDIA coverage mixes 2–3 direct views with policy commentary.",
+    "debate_summary": "Three programs lean bullish with target prices around 3,000–3,500 (謝晨彥 3,500; 郭哲榮 3,000; 理財達人秀 3,000 based on EPS 150 × 20x). 股市隱者 accepts TSMC's primacy but warns that TSMC + AI can be ~80% of a concentrated Taiwan portfolio; holders with too much TSMC/0050 should trim on strength and diversify, while empty-hand investors may buy and hold. The article itself publishes only the concentration-risk view as a TSMC-specific clause (c34); the direct 3,000–3,500 targets remain single-episode report evidence.",
+    "programs": [
+      {
+        "program": "謝晨彥分析師-摩爾證券投顧",
+        "source_id": "eTifMjAQXgs",
+        "video_url": "https://www.youtube.com/watch?v=eTifMjAQXgs",
+        "stance": "長期持有；目標價未達 3,500 元前不賣；短線碰季線反壓者可微調",
+        "viewpoint": "透過台積電 ADR 長線布局，目標價未達 3,500 元之前「絕對不賣（打死不賣）」；先前進場獲利 20 幾% 亦未出場。短線投資人若遇季線反壓與長上影，適度微調獲利合情合理。",
+        "report_citation_numbers": [
+          2,
+          3
+        ],
+        "evidence_type": "single_episode_report+article_context",
+        "article_clauses": [
+          "c06"
+        ],
+        "verification_note": "Direct TSMC target is in the single-episode report [3]; article c06 (three market checks) is a SUPPORTED editorial clause. Episode QA: PROVISIONAL (UNSUPPORTED_PERSON_ATTRIBUTION, UNSUPPORTED_SECURITY_CODE).",
+        "report_summary": "謝晨彥：台積電 (2330/ADR) 持有/長期抗戰，目標價未達 3,500 元前不賣；短線碰季線反壓可微調。",
+        "video_public": {
+          "availability": "public",
+          "duration_seconds": 2182
+        },
+        "editorial_clause_texts": [
+          {
+            "clause_id": "c06",
+            "section": "台股｜反彈有力，不等於反轉已確認",
+            "text": "《鐵板神授》用三個可分開查證的條件看小型股跑在大型股前面的行情：成交量能否增溫、融資是否增得太快、外資買超能否延續；不只看漲停家數。。",
+            "bindings": [
+              {
+                "source_id": "eTifMjAQXgs",
+                "citation_numbers": [
+                  1
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "謝晨彥分析師-摩爾證券投顧"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "小股開始狂飆",
+                  "成交量能不能持續的增溫",
+                  "融資增加的速度",
+                  "買超能不能持續"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "program": "股市隱者",
+        "source_id": "meelAUQTzzQ",
+        "video_url": "https://www.youtube.com/watch?v=meelAUQTzzQ",
+        "stance": "台積電是台灣首選但集中度風險高；持倉過重者逢高分散，空手者可買進",
+        "viewpoint": "台積電長期競爭力與成長力仍是台灣第一；但台積電占加權指數約四成、在 0050 權重近六成。已大量持有台積電與 0050 的人應先看總體曝險，部位過多者逢高轉出/分散至美股，空手者可買進持有；過去 2024–2026 持有績效不能直接外推。",
+        "report_citation_numbers": [
+          1,
+          2,
+          4
+        ],
+        "evidence_type": "published_editorial_clauses+single_episode_report",
+        "article_clauses": [
+          "c24",
+          "c34"
+        ],
+        "security_index_row": "TWSE:2330",
+        "verification_note": "c24 and c34 are SUPPORTED published editorial clauses; security_index TWSE:2330 has one view (股市隱者; view_count 1; has_opposing_views false). Episode QA: PROVISIONAL (UNSUPPORTED_SECURITY_CODE).",
+        "report_summary": "股市隱者：台積電是無可取代的首選，但持股集中度高；部位過多者逢高轉出/分散，空手者可買進持有。",
+        "video_public": {
+          "availability": "public",
+          "duration_seconds": 1336
+        },
+        "editorial_clause_texts": [
+          {
+            "clause_id": "c24",
+            "section": "方法｜按持有週期、資金重疊與可支用性決定",
+            "text": "《股市隱者》提醒，已有大量 0050 與台積電的投資人要先查持股重疊，而不是數 ETF 裡有幾檔；把部分資產移到美股也不保證分散，若仍集中費半、科技或槓桿商品，因子曝險可能保留。。",
+            "bindings": [
+              {
+                "source_id": "meelAUQTzzQ",
+                "citation_numbers": [
+                  1,
+                  2
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "股市隱者"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "不是檔數的問題",
+                  "集中度更高",
+                  "台積電跟0650都已經很多",
+                  "不是再去買沸城半導體",
+                  "多元化的分散投資"
+                ]
+              }
+            ]
+          },
+          {
+            "clause_id": "c34",
+            "section": "個股觀點｜各來源的理由、期間與前提",
+            "text": "《股市隱者》以 2024–2026 年持有台積電與 0050 受益為歷史背景；現在是否再增持取決於總比重與未來 AI 相對報酬，不能直接從過去績效延伸。。",
+            "bindings": [
+              {
+                "source_id": "meelAUQTzzQ",
+                "citation_numbers": [
+                  1,
+                  2
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "股市隱者"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "如果你本身就已經是很多50跟台積電",
+                  "2024年到2026年如果你有台積電",
+                  "未來這兩三年"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "program": "郭哲榮分析師-摩爾證券投顧",
+        "source_id": "JOFPiildKrs",
+        "video_url": "https://www.youtube.com/watch?v=JOFPiildKrs",
+        "stance": "V 型反轉偏多；口號「台股 5 萬點、台積 3,000 元」",
+        "viewpoint": "宣告台股自 11 月 21 日低點 33,000 多點以來已完成 V 型反轉大漲 6,800 點，說「現在賣就輸了」，並多次喊出台股 5 萬點、台積 3,000 元的目標價口號。",
+        "report_citation_numbers": [
+          1,
+          2
+        ],
+        "evidence_type": "single_episode_report+article_context",
+        "article_clauses": [
+          "c05"
+        ],
+        "verification_note": "Direct 台積 3,000 target is in the single-episode report [1,2]; article c05 only carries the broader bullish narrative and is SUPPORTED. Episode QA: PROVISIONAL (UNSUPPORTED_PERSON_ATTRIBUTION, UNSUPPORTED_SECURITY_CODE).",
+        "report_summary": "郭哲榮：台股 V 型反轉大漲 6,800 點，「現在賣就輸了」，喊台股 5 萬點、台積 3,000 元。",
+        "video_public": {
+          "availability": "public",
+          "duration_seconds": 3045
+        },
+        "editorial_clause_texts": [
+          {
+            "clause_id": "c05",
+            "section": "台股｜反彈有力，不等於反轉已確認",
+            "text": "郭哲榮分析師頻道的節目把低點至今的大幅回升放在偏多敘事中；《股市電電電》則區分行情回升與信心恢復，兩者不是在用同一種確認標準。。",
+            "bindings": [
+              {
+                "source_id": "JOFPiildKrs",
+                "citation_numbers": [
+                  1
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "郭哲榮分析師-摩爾證券投顧"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "V型反轉",
+                  "漲6800點",
+                  "多頭"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "program": "理財達人秀 EBCmoneyshow",
+        "source_id": "jPbxN2w5ris",
+        "video_url": "https://www.youtube.com/watch?v=jPbxN2w5ris",
+        "stance": "明年 EPS 150 元 × 20 倍本益比 → 台積電目標價 3,000 元",
+        "viewpoint": "以明年度預估 EPS 150 元、市場普遍認同的 20 倍本益比，推算出目標價 3,000 元；自波段低點 2,000 元起算漲幅約 50%，並以此推升台股指數挑戰 54,000 點長線目標。",
+        "report_citation_numbers": [
+          3
+        ],
+        "evidence_type": "single_episode_report+article_context",
+        "article_clauses": [
+          "c03"
+        ],
+        "verification_note": "Direct TSMC target is in the single-episode report [3]; article c03 covers foreign buying/money-supply distinction and is SUPPORTED. Episode QA: PROVISIONAL (UNSUPPORTED_PERSON_ATTRIBUTION, UNSUPPORTED_SECURITY_CODE).",
+        "report_summary": "理財達人秀：明年 EPS 150 元 × 20 倍推估台積電目標價 3,000 元，帶動指數挑戰 5 萬 4。",
+        "video_public": {
+          "availability": "public",
+          "duration_seconds": 2926
+        },
+        "editorial_clause_texts": [
+          {
+            "clause_id": "c03",
+            "section": "台股｜反彈有力，不等於反轉已確認",
+            "text": "《理財達人秀》觀察到外資連兩日回補，卻仍提醒銀根沒有鬆；回補個股和融資環境改善是兩件事。。",
+            "bindings": [
+              {
+                "source_id": "jPbxN2w5ris",
+                "citation_numbers": [
+                  1,
+                  3
+                ],
+                "actor": {
+                  "kind": "program",
+                  "label": "理財達人秀 EBCmoneyshow"
+                },
+                "conditions": [],
+                "horizon": null,
+                "anchor_terms": [
+                  "連續兩天外資買超",
+                  "銀根沒有鬆"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "attribution_and_verification": {
+      "article_clauses": 36,
+      "verdict_counts": {
+        "SUPPORTED": 36,
+        "PARTIAL": 0,
+        "UNSUPPORTED": 0,
+        "NOT_CHECKED": 0
+      },
+      "soft_flags": 1,
+      "sources_cited": 21,
+      "sources_not_cited": [],
+      "named_speaker_article_clauses": 0,
+      "relay_article_clauses": 1,
+      "security_index_reconciliation": {
+        "input_mentions": 11,
+        "surfaced": 11,
+        "unresolved": 0,
+        "excluded": 0,
+        "balanced": true
+      },
+      "independent_review": "NOT_PERFORMED (Parent self-check; not independent acceptance)",
+      "attribution_note": "All four deep-dive episodes are PROVISIONAL: 股市隱者 for UNSUPPORTED_SECURITY_CODE; the other three also for UNSUPPORTED_PERSON_ATTRIBUTION. Direct TSMC target statements are single-episode report evidence unless marked as published editorial clauses.",
+      "episode_qa_counts": {
+        "PROVISIONAL": 14,
+        "REPORT_READY": 7
+      }
+    },
+    "article_reference_note": "All direct TSMC target statements are attributed to the program/channel; no named-speaker attribution is claimed. Security index row TWSE:2330 contains only the 股市隱者 view (has_opposing_views false)."
+  },
+  "secondary_bug_catch_proof": {
+    "title": "2026-12-12 r5 S-21 R03/R28 attribution catch (secondary proof; not selected date)",
+    "date": "2026-12-12",
+    "edition_id": "editorial-2026-12-12-6bceae4e9838114b",
+    "daily_edition_id": "daily-2026-12-12-b1b7c52ebbd14f6997154d783fab6fe8",
+    "attribution_catch": {
+      "s21_clause": "對博通，美投侃新闻 說它上漲 10.5%、業績超越預期並上調指引；貝拉聊財經 說它是值得長期追蹤的優質公司，但更願意等估值與市場情緒匹配；视野环球财经 說 350 美元屬明顯低估，並以 372 與 378 美元作為後續關卡。",
+      "R03": {
+        "location": "跨節目 S-21",
+        "verdict": "SUPPORTED",
+        "transcript_offsets": {
+          "TX9JYzt_PhM": [
+            13339
+          ],
+          "jrvk1Q5xEg": [
+            5108,
+            5171
+          ],
+          "To4tuWcPOGE": [
+            4002,
+            4264,
+            4487
+          ]
+        }
+      },
+      "R28": {
+        "location": "Index AVGO",
+        "verdict": "MISATTRIBUTED",
+        "finding": "S-21 (a three-show synthesis that includes 美投侃's recap) is filed as a 「中期」 view under both the 视野 and the 貝拉 rows; 「觀點 8 則」 double-counted."
+      },
+      "index_view_count": {
+        "before": 8,
+        "after": 6,
+        "delta": -2
+      },
+      "fix": "Stop filing 跨節目對照 sentences as per-program viewpoints; AVGO goes from 8 views to 6.",
+      "independent_review": {
+        "article_body": {
+          "passed": 26,
+          "total": 27,
+          "pct": 96.3
+        },
+        "edition_overall": {
+          "passed": 26,
+          "total": 29,
+          "pct": 89.7
+        },
+        "invented": 0,
+        "finding": "Article passes; edition overall 89.7% is just under the 90% bar; cause is index generator (R28, R29)."
+      }
+    },
+    "decoupling_fallback_proof": {
+      "title": "M1 decoupling proof (2026-12-15) — fallback proof link",
+      "proof_date": "2026-12-15",
+      "baseline": "main 8e07d755e28c6c2ec627dd0be423b690ebd884b4",
+      "candidate": "6b6a82a04e1d6f1953e7319ea7082dd0e792de38 + reader journal-row fix",
+      "invariants": {
+        "provider_stage_violations": 0,
+        "normalized_daily_identical_across_real_stored_baseline_candidate": true,
+        "sdk_probe_calls_except_a3": 0,
+        "network_discovery_calls": 0,
+        "frozen_inputs_unchanged_after_proof": true
+      },
+      "case_results_summary": "a1-a5, f1, c1, e1, b1, d1, d4, d2 recorded; reader build-only 12-11..12-14: 36 pages (READY 14 / PROVISIONAL 20 / INTEGRITY_FAIL 2).",
+      "rerun_2026_12_16": {
+        "at": "882974648c1597e1dc83cce78ff0be02d20d8797",
+        "same_table": true,
+        "provider_stage_violations": 0,
+        "frozen_inputs_unchanged": true,
+        "new_case_r14_replay_stored_1214": "DELIVERED_TIER1_FALLBACK (rc 0)",
+        "case_e1": "SOURCES stage published qbridge-m1-episodes with pending.html / failures.html"
+      },
+      "proof_limits": [
+        "Sandbox Portal readback proves registered static root bytes via Portal CLI, not the live 8780 server; deploy-time readback remains.",
+        "Provider gates downstream of the SDK probe (meter, acquisition) are not exercised; covered by existing vertical test using httpx MockTransport.",
+        "D12-11 deferral comparison uses provider ledger truncated to pre-run row count 1642; inventory is ledger-independent; exclusions applied at admission."
+      ],
+      "clean_link": "m1_broadcom_1212.json#decoupling_proof"
+    }
+  },
+  "unknowns": [
+    "Independent review for 2026-12-01: NOT_PERFORMED (Parent self-check only; not independent acceptance).",
+    "Channel scan completeness: complete_scan_channels = 0; 16 discovered candidates unresolved; observed uploads are not proof of complete coverage or absence of uploads.",
+    "L4 canonical claims: not processed (21/21 PACKAGE_BOUND_LEDGER_MISSING); published editorial clauses are provisional editorial records.",
+    "Deep-dive direct TSMC targets for 謝晨彥/郭哲榮/理財達人秀 are single-episode report evidence, not all published as article clauses; 股市隱者's 2330 view is published in c24/c34 and the security index."
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "schema": "portfolio.w1.ae_396.v1",
+  "title": "AE PR #396 paired fresh-takeover evaluation",
+  "source": {
+    "project": "AE (ag-environment-config, private)",
+    "issue_ref": 360,
+    "pull_request": 396,
+    "base": "v1.28",
+    "pr_base": "fdceffa4201abb3ca8cd67953a93aa8ab08ef629",
+    "pr_head": "ea2a085d2f86cf2a9ade2a0a1de70d91b22c5016",
+    "merge_commit": "788a7ad2672c44bf176e0a390e96e159aea16652",
+    "merged_at": "2026-12-13T08:55:38Z",
+    "measured_candidate_commit": "c092b86"
+  },
+  "design": {
+    "task": "fresh Main takeover from Goal Issue #360",
+    "n_per_arm": 1,
+    "model": "deepseek-v4.1-flash",
+    "effort": "max",
+    "same_model_effort": true,
+    "same_github_state": true,
+    "two_gitless_copies": true,
+    "both_arms_correct_authority": true
+  },
+  "arms": {
+    "before": {
+      "label": "TakeoverA",
+      "version": "v1.28 copy",
+      "self_reported_chars_approx": "~232K",
+      "tool_calls": 52,
+      "input_tokens": 117451,
+      "output_tokens": 47097,
+      "wall_seconds": 587,
+      "nominal_list_price_usd": 0.0504
+    },
+    "after": {
+      "label": "TakeoverB",
+      "version": "candidate c092b86",
+      "self_reported_chars_approx": "~100K",
+      "tool_calls": 44,
+      "input_tokens": 78964,
+      "output_tokens": 45247,
+      "wall_seconds": 621,
+      "nominal_list_price_usd": 0.043
+    }
+  },
+  "reported_deltas": {
+    "self_reported_chars": "-57% (approx, self-reported)",
+    "tool_calls": "-15%",
+    "uncached_input_tokens": "-33%",
+    "wall_seconds": "+6%"
+  },
+  "cost": {
+    "actual_billed_usd": "UNKNOWN",
+    "subscription_quota": "UNKNOWN",
+    "reason": "Subscription routes; no provider invoice; no PAYG. Report lists nominal list-price figures, not billed cost.",
+    "nominal_list_price_context": {
+      "before_arm_usd": 0.0504,
+      "after_arm_usd": 0.043,
+      "batch_total_before_final_review_usd": 20.67,
+      "note": "Report list-price estimate only; actual payment/quota UNKNOWN."
+    }
+  },
+  "limits": [
+    "One run per arm; one pair does not establish a general speedup or autonomous delivery.",
+    "Character counts are agent self-reported; tool calls, tokens and seconds come from OMP receipts.",
+    "T2/T3 reuse earlier single measurements; T4 is retrospective, not a matched trial.",
+    "The measured candidate commit is c092b86; final PR head ea2a085d includes later review repairs and was not a fresh takeover rerun."
+  ],
+  "public_safe_before_after_visuals": {
+    "status": "MISSING",
+    "checked": [
+      "Renpasa/ASpot public repo tree (main)",
+      "Renpasa/ASpot PRs #42, #43, #44, #45",
+      "Renpasa/avalon-ai public repo tree (master)",
+      "Renpasa/avalon-ai PRs #1, #2, #4, #6, #8, #9"
+    ],
+    "finding": "No public-safe matched ASpot/Avalon Before/After visual asset set found in the public repositories or PR bodies. Public PR bodies contain textual Before/After descriptions and point to private Portal/private AE report evidence; local/internal screenshots are not approved public assets."
+  },
+  "unknowns": [
+    "actual cost (USD) and subscription quota: UNKNOWN",
+    "public-safe ASpot/Avalon Before/After visuals: MISSING",
+    "timestamp anchors for M1 videos (separate fixture): UNKNOWN"
+  ]
+}

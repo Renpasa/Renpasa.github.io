@@ -1,0 +1,1958 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aesthetic Spot (ASpot) — Taiwan Photo-Spot Map Demo</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-soft: #f0ece3;
+      --ink: #181a1f;
+      --muted: #5f6670;
+      --line: #e2dcd0;
+      --accent: #c95d38;
+      --accent-soft: rgba(201, 93, 56, 0.12);
+      --teal: #1d7a6f;
+      --map-bg: #101b27;
+      --map-land: #172736;
+      --map-land-hi: #1d3144;
+      --map-water: #0c151f;
+      --map-contour: rgba(147, 233, 213, 0.12);
+      --map-grid: rgba(147, 233, 213, 0.07);
+      --map-label: rgba(205, 220, 228, 0.56);
+      --radius: 10px;
+      --shadow: 0 8px 24px rgba(16, 27, 39, 0.08);
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    /* Header */
+    .header {
+      flex: 0 0 auto;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 20;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--map-bg);
+      color: #f7ede0;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .brand-badge {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+
+    .pill {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .pill:hover { border-color: var(--ink); color: var(--ink); }
+    .pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--ink); background: var(--surface-soft); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #b14c2a; border-color: #b14c2a; color: #fff; }
+    .btn-danger {
+      background: #c93b3b;
+      border-color: #c93b3b;
+      color: #fff;
+    }
+    .btn-danger:hover { background: #a82d2d; border-color: #a82d2d; color: #fff; }
+    .btn-ghost-mono {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 5px 9px;
+    }
+
+    /* Main Split Workspace */
+    .workspace {
+      flex: 1 1 auto;
+      display: flex;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      width: 440px;
+      max-width: 46vw;
+      min-width: 340px;
+      background: var(--bg);
+      border-right: 1px solid var(--line);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      flex: 0 0 auto;
+    }
+
+    /* Detail Panel */
+    .detail-panel {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      animation: fadeSlide 0.2s ease;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .detail-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #141c24;
+      overflow: hidden;
+    }
+
+    .detail-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Rule of thirds / golden ratio overlay */
+    .framing-grid {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .framing-grid.visible { opacity: 1; }
+    .framing-grid::before,
+    .framing-grid::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+    .framing-grid.thirds::before {
+      background:
+        linear-gradient(to right, transparent 33.1%, rgba(255,255,255,0.62) 33.33%, transparent 33.6%, transparent 66.4%, rgba(255,255,255,0.62) 66.66%, transparent 66.9%),
+        linear-gradient(to bottom, transparent 33.1%, rgba(255,255,255,0.62) 33.33%, transparent 33.6%, transparent 66.4%, rgba(255,255,255,0.62) 66.66%, transparent 66.9%);
+    }
+    .framing-grid.thirds::after {
+      background:
+        radial-gradient(circle at 33.33% 33.33%, rgba(245,196,132,0.95) 0 3px, transparent 4px),
+        radial-gradient(circle at 66.66% 33.33%, rgba(245,196,132,0.95) 0 3px, transparent 4px),
+        radial-gradient(circle at 33.33% 66.66%, rgba(245,196,132,0.95) 0 3px, transparent 4px),
+        radial-gradient(circle at 66.66% 66.66%, rgba(245,196,132,0.95) 0 3px, transparent 4px);
+    }
+
+    .photo-overlay-controls {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      gap: 6px;
+    }
+
+    .overlay-chip {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(16, 27, 39, 0.72);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: background 0.15s ease;
+    }
+    .overlay-chip:hover { background: rgba(16, 27, 39, 0.92); }
+    .overlay-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .photo-badge-bottom {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      background: rgba(16, 27, 39, 0.76);
+      color: #f7ede0;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 4px 8px;
+      border-radius: 5px;
+      backdrop-filter: blur(6px);
+    }
+
+    .detail-body {
+      padding: 16px;
+    }
+
+    .detail-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .detail-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .detail-sub {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .meta-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 8px 10px;
+    }
+
+    .meta-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .meta-value {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .tips-box {
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 0 7px 7px 0;
+    }
+    .tips-box h4 {
+      margin: 0 0 4px;
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+    .tips-box p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .detail-actions {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .coords-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--teal);
+      background: rgba(29, 122, 111, 0.09);
+      padding: 4px 8px;
+      border-radius: 5px;
+    }
+
+    .action-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .like-btn.liked {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Field notes / comments */
+    .notes-section {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .notes-title {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+    .note-item {
+      font-size: 12px;
+      line-height: 1.45;
+      padding: 7px 10px;
+      background: var(--bg);
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .note-author {
+      font-weight: 700;
+      color: var(--ink);
+      margin-right: 6px;
+    }
+    .note-form {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .note-input {
+      flex: 1;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-family: var(--sans);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .note-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Spot Grid List */
+    .list-wrap {
+      padding: 14px 16px 24px;
+    }
+    .list-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .list-head h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .list-count {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .spot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .spot-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .spot-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+      border-color: #c2b9aa;
+    }
+    .spot-card.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(201, 93, 56, 0.2);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #141c24;
+      overflow: hidden;
+    }
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    .spot-card:hover .card-img { transform: scale(1.03); }
+
+    .card-tag {
+      position: absolute;
+      left: 7px;
+      top: 7px;
+      background: rgba(16, 27, 39, 0.76);
+      color: #f7ede0;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .card-body {
+      padding: 10px 11px 11px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+    .card-time {
+      margin: 4px 0 0;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    /* Create Spot Form */
+    .create-form {
+      padding: 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+    .create-form h2 {
+      margin: 0 0 4px;
+      font-size: 16px;
+    }
+    .create-hint {
+      margin: 0 0 14px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .field {
+      margin-bottom: 11px;
+    }
+    .field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 7px 9px;
+      font-size: 12.5px;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+    .coords-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    /* Interactive Vector Map Stage */
+    .map-stage {
+      flex: 1 1 auto;
+      position: relative;
+      background: var(--map-water);
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+    }
+    .map-stage.creating { cursor: crosshair; }
+    .map-stage.dragging { cursor: grabbing; }
+
+    .map-canvas-layer {
+      position: absolute;
+      inset: 0;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+
+    .map-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hidden { display: none !important; }
+    .map-banner {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .map-controls {
+      position: absolute;
+      right: 14px;
+      bottom: 16px;
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .map-ctrl-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid rgba(147, 233, 213, 0.24);
+      background: rgba(16, 27, 39, 0.88);
+      color: #f7ede0;
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      backdrop-filter: blur(6px);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .map-ctrl-btn:hover {
+      background: rgba(29, 49, 68, 0.96);
+      border-color: #93e9d5;
+    }
+
+    .map-legend {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      z-index: 12;
+      background: rgba(12, 21, 31, 0.82);
+      border: 1px solid rgba(147, 233, 213, 0.18);
+      color: #c3d0d4;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+    }
+
+    /* Map Pins */
+    .pins-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .map-pin {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      pointer-events: auto;
+      cursor: pointer;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      z-index: 5;
+      transition: z-index 0.1s;
+    }
+    .map-pin.hovered,
+    .map-pin.selected { z-index: 14; }
+
+    .pin-bubble {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2.5px solid #f7ede0;
+      overflow: hidden;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.45);
+      background: #1b2836;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .pin-bubble img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .pin-tail {
+      width: 0;
+      height: 0;
+      margin: -2px auto 0;
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-top: 9px solid #f7ede0;
+      transition: border-top-color 0.18s ease;
+    }
+
+    .map-pin:hover .pin-bubble,
+    .map-pin.hovered .pin-bubble {
+      transform: translateY(-4px) scale(1.1);
+      border-color: #93e9d5;
+    }
+    .map-pin.selected .pin-bubble {
+      transform: translateY(-6px) scale(1.18);
+      border-color: #f5c484;
+      box-shadow: 0 0 0 4px rgba(245, 196, 132, 0.3), 0 8px 22px rgba(0, 0, 0, 0.55);
+    }
+    .map-pin.selected .pin-tail { border-top-color: #f5c484; }
+
+    .pin-label {
+      position: absolute;
+      left: 50%;
+      top: -28px;
+      transform: translateX(-50%);
+      background: rgba(12, 21, 31, 0.92);
+      color: #f7ede0;
+      border: 1px solid rgba(147, 233, 213, 0.3);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    .map-pin:hover .pin-label,
+    .map-pin.hovered .pin-label,
+    .map-pin.selected .pin-label { opacity: 1; }
+
+    .draft-pin {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      pointer-events: none;
+      z-index: 16;
+    }
+    .draft-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      background: #ef4444;
+      border: 2.5px solid #fff;
+      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.55);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      background: #176c5d;
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 8px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .toast.hidden { display: none; }
+    .toast button {
+      border: 1px solid rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(8, 13, 20, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(4px);
+    }
+    .lightbox.hidden { display: none; }
+    .lightbox-inner {
+      position: relative;
+      max-width: 920px;
+      width: 100%;
+      background: #101b27;
+      border: 1px solid rgba(147, 233, 213, 0.22);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .lightbox-photo-wrap {
+      position: relative;
+      width: 100%;
+      max-height: 76vh;
+      overflow: hidden;
+      background: #080d14;
+    }
+    .lightbox-photo-wrap img {
+      width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      display: block;
+    }
+    .lightbox-bar {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #f7ede0;
+      font-size: 13px;
+    }
+
+    @media (max-width: 860px) {
+      .workspace {
+        flex-direction: column-reverse;
+      }
+      .sidebar {
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        height: 55%;
+        border-right: 0;
+        border-top: 1px solid var(--line);
+      }
+      .map-stage {
+        height: 45%;
+        flex: 0 0 45%;
+      }
+      .spot-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .spot-grid { grid-template-columns: 1fr; }
+      .brand-badge { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+            <circle cx="12" cy="13" r="4"></circle>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Aesthetic Spot</h1>
+        </div>
+        <span class="brand-badge" id="demo-badge">Static Demo · Northern Taiwan</span>
+      </div>
+
+      <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter spots"></div>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary" id="btn-add-spot">+ Add Spot</button>
+        <button type="button" class="btn btn-ghost-mono" id="btn-lang">中文</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar" id="sidebar">
+        <div id="create-container"></div>
+        <div id="detail-container"></div>
+        <div class="list-wrap" id="list-container"></div>
+      </aside>
+
+      <section class="map-stage" id="map-stage" aria-label="Northern Taiwan Photo Spot Map">
+        <div class="map-banner hidden" id="map-banner"></div>
+        <div class="map-canvas-layer" id="map-canvas-layer">
+          <svg class="map-svg" id="map-svg" viewBox="0 0 1000 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <radialGradient id="oceanGrad" cx="35%" cy="22%" r="75%">
+                <stop offset="0%" stop-color="#132436" />
+                <stop offset="100%" stop-color="#0b141e" />
+              </radialGradient>
+              <linearGradient id="landGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1d3244" />
+                <stop offset="55%" stop-color="#172838" />
+                <stop offset="100%" stop-color="#132230" />
+              </linearGradient>
+            </defs>
+
+            <!-- Ocean -->
+            <rect x="0" y="0" width="1000" height="720" fill="url(#oceanGrad)" />
+
+            <!-- Subtle Lat/Lng Grid -->
+            <g stroke="rgba(147, 233, 213, 0.07)" stroke-width="1">
+              <line x1="0" y1="120" x2="1000" y2="120" />
+              <line x1="0" y1="240" x2="1000" y2="240" />
+              <line x1="0" y1="360" x2="1000" y2="360" />
+              <line x1="0" y1="480" x2="1000" y2="480" />
+              <line x1="0" y1="600" x2="1000" y2="600" />
+              <line x1="166" y1="0" x2="166" y2="720" />
+              <line x1="333" y1="0" x2="333" y2="720" />
+              <line x1="500" y1="0" x2="500" y2="720" />
+              <line x1="666" y1="0" x2="666" y2="720" />
+              <line x1="833" y1="0" x2="833" y2="720" />
+            </g>
+
+            <!-- Northern Taiwan Simplified Coastline (projected to bounds: lat 24.96..25.27, lng 121.35..121.95) -->
+            <path d="M -20 740 L -20 430 L 65 375 L 118 320 L 146 278 L 195 256 L 235 200 L 295 130 L 385 88 L 465 98 L 545 138 L 620 198 L 695 224 L 748 258 L 800 280 L 856 322 L 925 362 L 1020 440 L 1020 740 Z"
+                  fill="url(#landGrad)" stroke="rgba(147, 233, 213, 0.32)" stroke-width="1.8" />
+
+            <!-- Topographic Elevation Contours: Yangmingshan & Jiufen/Xiangshan ridges -->
+            <g fill="none" stroke="rgba(147, 233, 213, 0.13)" stroke-width="1">
+              <!-- Yangmingshan volcanic ridge -->
+              <ellipse cx="385" cy="278" rx="110" ry="62" transform="rotate(-12 385 278)" />
+              <ellipse cx="385" cy="278" rx="76" ry="42" transform="rotate(-12 385 278)" />
+              <ellipse cx="385" cy="278" rx="44" ry="23" transform="rotate(-12 385 278)" />
+              <!-- Xiangshan / Nangang ridge -->
+              <ellipse cx="442" cy="592" rx="95" ry="48" transform="rotate(8 442 592)" />
+              <ellipse cx="442" cy="592" rx="56" ry="26" transform="rotate(8 442 592)" />
+              <!-- Jiufen / Keelung Mountain ridge -->
+              <ellipse cx="835" cy="405" rx="90" ry="52" transform="rotate(-18 835 405)" />
+              <ellipse cx="835" cy="405" rx="52" ry="30" transform="rotate(-18 835 405)" />
+            </g>
+
+            <!-- Tamsui River & Keelung River -->
+            <path d="M 148 276 Q 212 332 238 415 Q 254 480 264 550 Q 272 620 250 720"
+                  fill="none" stroke="#0c151f" stroke-width="16" stroke-linecap="round" />
+            <path d="M 148 276 Q 212 332 238 415 Q 254 480 264 550 Q 272 620 250 720"
+                  fill="none" stroke="rgba(147, 233, 213, 0.28)" stroke-width="2" stroke-linecap="round" />
+
+            <!-- Keelung River branch -->
+            <path d="M 244 432 Q 332 452 405 462 Q 498 468 585 412 Q 668 372 746 392"
+                  fill="none" stroke="#0c151f" stroke-width="9" stroke-linecap="round" />
+            <path d="M 244 432 Q 332 452 405 462 Q 498 468 585 412 Q 668 372 746 392"
+                  fill="none" stroke="rgba(147, 233, 213, 0.24)" stroke-width="1.4" stroke-linecap="round" />
+
+            <!-- Subtle Arterial Routes -->
+            <g fill="none" stroke="rgba(247, 237, 224, 0.14)" stroke-width="1.2" stroke-dasharray="4 4">
+              <path d="M 150 282 L 265 445 L 385 538 L 545 480 L 690 322 L 820 390" />
+              <path d="M 265 445 L 380 292 L 545 152 L 690 322" />
+            </g>
+
+            <!-- Geographic Labels -->
+            <g font-family="ui-monospace, Menlo, monospace" font-size="11" fill="rgba(205, 220, 228, 0.52)" letter-spacing="1.2">
+              <text x="64" y="182">TAIWAN STRAIT</text>
+              <text x="640" y="106">EAST CHINA SEA</text>
+              <text x="150" y="246">TAMSUI 淡水</text>
+              <text x="330" y="254">YANGMINGSHAN 陽明山</text>
+              <text x="275" y="514">TAIPEI BASIN 台北盆地</text>
+              <text x="652" y="294">KEELUNG 基隆</text>
+              <text x="790" y="458">JIUFEN 九份</text>
+            </g>
+          </svg>
+          <div class="pins-layer" id="pins-layer"></div>
+        </div>
+
+        <div class="map-legend" id="map-legend">Offline Vector Map · 25.00°N–25.25°N, 121.38°E–121.92°E</div>
+
+        <div class="map-controls" aria-label="Map zoom controls">
+          <button type="button" class="map-ctrl-btn" id="zoom-in" title="Zoom in">+</button>
+          <button type="button" class="map-ctrl-btn" id="zoom-out" title="Zoom out">−</button>
+          <button type="button" class="map-ctrl-btn" id="zoom-reset" title="Reset view" style="font-size:12px;">⌖</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite">
+    <span id="toast-msg"></span>
+    <button type="button" id="toast-action"></button>
+  </div>
+
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo preview">
+    <div class="lightbox-inner">
+      <div class="lightbox-photo-wrap">
+        <img id="lightbox-img" alt="" />
+        <div class="framing-grid thirds" id="lightbox-grid"></div>
+      </div>
+      <div class="lightbox-bar">
+        <span id="lightbox-caption"></span>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="overlay-chip" id="lightbox-grid-btn">3×3 Grid</button>
+          <button type="button" class="overlay-chip" id="lightbox-close">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Geographic projection bounds for Northern Taiwan SVG (1000 x 720)
+      const BOUNDS = {
+        minLat: 24.96,
+        maxLat: 25.27,
+        minLng: 121.35,
+        maxLng: 121.95
+      };
+
+      const UI_COPY = {
+        en: {
+          badge: "Offline UI Demo · AI Sample Photos",
+          addSpot: "+ Add Spot",
+          cancelAdd: "Cancel Add",
+          langToggle: "中文",
+          allSpots: "All Spots",
+          photoSpots: "Sample Taiwan Photo Spots",
+          spotsCount: (n) => `${n} sample spots`,
+          sampleCredit: "AI-generated sample image · Demo coordinates (not user photography)",
+          bestTime: "Suggested Window",
+          lens: "Example Setup",
+          tipsTitle: "Sample Framing & Composition Notes",
+          copyLink: "Copy ?spot= link",
+          copied: "Link copied!",
+          close: "Close",
+          gridBtn: "3×3 Grid",
+          zoomBtn: "Expand",
+          notesTitle: "Local Session Notes",
+          notePlaceholder: "Try posting a demo note (stored in browser memory only)...",
+          noteEmpty: "No notes yet in this browser session — try adding one below.",
+          notePost: "Post",
+          bannerPick: "Click anywhere on the Taiwan map to drop a new spot pin",
+          bannerPicked: (lat, lng) => `Location pinned (${lat.toFixed(4)}, ${lng.toFixed(4)}) — complete the form to save`,
+          createTitle: "Add a Sample Photo Spot",
+          createHint: "Click anywhere on the Northern Taiwan map to capture coordinates, pick a sample image preset, and add it into this local demo session.",
+          fieldTitle: "Spot Title",
+          fieldTitlePh: "e.g., Bishan Temple Sunset View",
+          fieldCategory: "Category",
+          fieldTime: "Best Time",
+          fieldTimePh: "e.g., 17:10–18:00 Golden Hour",
+          fieldLens: "Lens / Focal Length",
+          fieldLensPh: "e.g., 35mm f/2.8",
+          fieldPhoto: "AI Sample Photo Preset",
+          fieldTips: "Composition Tips",
+          fieldTipsPh: "Where to stand, foreground framing, lens compression, or portrait pose tips...",
+          saveSpot: "Save Spot",
+          needPin: "Please click on the map first to pick coordinates.",
+          createdToast: "Spot added to demo session!",
+          legend: "Offline UI Showcase · AI-generated sample photos · Click pins for ?spot= links",
+          categories: {
+            all: "All",
+            portrait: "Portrait",
+            golden: "Golden Hour",
+            blue: "Blue Hour",
+            waterfront: "Waterfront"
+          }
+        },
+        zh: {
+          badge: "離線前端示範 · AI 生成示意圖",
+          addSpot: "+ 新增景點",
+          cancelAdd: "取消新增",
+          langToggle: "EN",
+          allSpots: "全部景點",
+          photoSpots: "台灣景點示範清單",
+          spotsCount: (n) => `${n} 個範例景點`,
+          sampleCredit: "AI 生成示意圖 · 範例座標（非個人實拍作品）",
+          bestTime: "建議拍攝時段",
+          lens: "參考焦段設定",
+          tipsTitle: "範例構圖與拍攝建議",
+          copyLink: "複製 ?spot= 連結",
+          copied: "已複製連結！",
+          close: "收起",
+          gridBtn: "三分線格線",
+          zoomBtn: "放大檢視",
+          notesTitle: "本機示範筆記",
+          notePlaceholder: "試著輸入一筆留言（僅保存在本次瀏覽器階段）...",
+          noteEmpty: "目前尚無筆記，可在下方試著新增一筆測試互動。",
+          notePost: "送出",
+          bannerPick: "直接點擊北台灣地圖任意位置，即可標記新景點座標",
+          bannerPicked: (lat, lng) => `已選定座標（${lat.toFixed(4)}, ${lng.toFixed(4)}）— 填完左側表單即可儲存`,
+          createTitle: "新增範例景點",
+          createHint: "點一下右側北台灣地圖抓取經緯度，挑選 AI 示範照並寫下構圖建議，就能立即新增進這次瀏覽器示範列表。",
+          fieldTitle: "景點名稱",
+          fieldTitlePh: "例如：碧山巖開漳聖王廟夕陽",
+          fieldCategory: "拍攝類型",
+          fieldTime: "最佳時段",
+          fieldTimePh: "例如：17:10–18:00 黃金時刻",
+          fieldLens: "建議焦段",
+          fieldLensPh: "例如：35mm f/2.8",
+          fieldPhoto: "AI 範例照片",
+          fieldTips: "構圖與拍攝建議",
+          fieldTipsPh: "建議站位、前景借位、人像角度或長焦壓縮心得...",
+          saveSpot: "儲存景點",
+          needPin: "請先在右側地圖點選位置以取得經緯度。",
+          createdToast: "已新增景點至本機示範列表！",
+          legend: "離線前端示範 · AI 生成示意圖 · 點擊地標同步 ?spot= 深層連結",
+          categories: {
+            all: "全部",
+            portrait: "人像構圖",
+            golden: "黃金夕陽",
+            blue: "藍調夜景",
+            waterfront: "港灣水景"
+          }
+        }
+      };
+
+      const INITIAL_SPOTS = [
+        {
+          id: 1,
+          lat: 25.0274,
+          lng: 121.5762,
+          category: "golden",
+          photo: "./photos/xiangshan_101.jpg",
+          en: {
+            title: "Xiangshan Six Giant Rocks",
+            area: "Xinyi, Taipei",
+            bestTime: "17:15–18:10 Golden Hour",
+            lens: "35mm · f/5.6 (example)",
+            tips: "Frame the lower-left sandstone boulder as a dark foreground anchor and place Taipei 101 right on the right-third vertical line. Arrive 30 minutes before sunset to claim the upper ledge before tripods fill the rail."
+          },
+          zh: {
+            title: "象山六巨石夕陽視野",
+            area: "台北信義區",
+            bestTime: "17:15–18:10 黃金時刻",
+            lens: "35mm · f/5.6（參考焦段）",
+            tips: "把左下角巨石當成前景壓低畫面重心，讓台北 101 落在右側三分線上。建議日落前半小時抵達上層平台卡位，夕陽轉紫紅調時開包圍曝光最穩。"
+          },
+          notes: []
+        },
+        {
+          id: 2,
+          lat: 25.0568,
+          lng: 121.5078,
+          category: "portrait",
+          photo: "./photos/dadaocheng_portrait.jpg",
+          en: {
+            title: "Dadaocheng Wharf Sunset Portrait",
+            area: "Datong, Taipei",
+            bestTime: "16:50–17:45 Warm Backlight",
+            lens: "50mm · f/1.8 (example)",
+            tips: "Have your subject lean lightly against the river railing facing 45° away from the setting sun so warm rim light outlines the hair. Step back with 50mm wide open to turn the Taipei Bridge and river ripples into soft bokeh."
+          },
+          zh: {
+            title: "大稻埕碼頭河岸夕陽人像",
+            area: "台北大同區",
+            bestTime: "16:50–17:45 逆光黃金時段",
+            lens: "50mm · f/1.8（參考焦段）",
+            tips: "請人物側靠在淡水河欄杆旁，背光 45 度讓夕陽在髮絲拉出金邊；用 50mm 大光圈把後方的台北橋跟河面反光虛化成柔和散景，臉部曝光微加 +0.3 EV 最自然。"
+          },
+          notes: []
+        },
+        {
+          id: 3,
+          lat: 25.1098,
+          lng: 121.8452,
+          category: "blue",
+          photo: "./photos/jiufen_lanterns.jpg",
+          en: {
+            title: "Jiufen Shuqi Road Lantern Steps",
+            area: "Ruifang, New Taipei",
+            bestTime: "18:00–18:40 Blue Hour",
+            lens: "35mm · f/2.8 (example)",
+            tips: "Shoot right after lanterns switch on while the sky still holds deep cobalt blue over Keelung Bay. Light drizzle is actually a bonus—wet stone steps reflect the warm red lanterns and pull the eye down the stairway."
+          },
+          zh: {
+            title: "九份豎崎路紅燈籠藍調階梯",
+            area: "新北瑞芳區",
+            bestTime: "18:00–18:40 藍調時刻",
+            lens: "35mm · f/2.8（參考焦段）",
+            tips: "趁燈籠剛亮、基隆外海天空還保留深藍色時拍反差最美。下過毛毛雨反而是加分，濕潤的石階會倒映暖紅燈籠光影，順著階梯引導線把視線帶向海面。"
+          },
+          notes: []
+        },
+        {
+          id: 4,
+          lat: 25.1832,
+          lng: 121.4106,
+          category: "blue",
+          photo: "./photos/tamsui_wharf.jpg",
+          en: {
+            title: "Tamsui Fisherman's Wharf Lover's Bridge",
+            area: "Tamsui, New Taipei",
+            bestTime: "18:10–18:55 Blue Hour",
+            lens: "24mm · f/8 · Tripod (example)",
+            tips: "Use the curved wooden boardwalk on the lower-left as a strong leading line straight toward the illuminated white bridge tower. Keep ISO low on a tripod so the harbor water smooths out the pier reflections."
+          },
+          zh: {
+            title: "淡水漁人碼頭情人橋藍調港景",
+            area: "新北淡水區",
+            bestTime: "18:10–18:55 藍調時段",
+            lens: "24mm · f/8 · 腳架（參考焦段）",
+            tips: "用左側微彎的木棧道當前景引導線，一路把視線帶進發光的白色橋塔；上腳架縮光圈放慢快門約 1.5 秒，能讓港內水面更平靜並拉出清晰的倒影。"
+          },
+          notes: []
+        },
+        {
+          id: 5,
+          lat: 25.1665,
+          lng: 121.5744,
+          category: "portrait",
+          photo: "./photos/qingtiangang_portrait.jpg",
+          en: {
+            title: "Yangmingshan Qingtiangang Ridge Trail",
+            area: "Shilin, Taipei",
+            bestTime: "15:45–17:00 Late Afternoon",
+            lens: "85mm · f/2.0 (example)",
+            tips: "Stand along the wooden cattle fence so the railing slices diagonally into the background hills. Shoot through sunlit silver-grass (miscanthus) near the lens edge for natural foreground depth while keeping the subject in three-quarter profile."
+          },
+          zh: {
+            title: "陽明山擎天崗芒草木柵欄人像",
+            area: "台北士林區",
+            bestTime: "15:45–17:00 午後斜射光",
+            lens: "85mm · f/2.0（參考焦段）",
+            tips: "讓木柵欄斜線延伸到後方山稜，用 85mm 中長焦壓縮草原層次；把一點逆光發亮的芒草帶進左下前景，人物採四分之三側臉看向光線方向最有層次。"
+          },
+          notes: []
+        },
+        {
+          id: 6,
+          lat: 25.1526,
+          lng: 121.7695,
+          category: "waterfront",
+          photo: "./photos/zhengbin_harbor.jpg",
+          en: {
+            title: "Zhengbin Fishing Harbor Colorful Houses",
+            area: "Zhongzheng, Keelung",
+            bestTime: "14:30–16:30 Side Light",
+            lens: "35mm · f/5.6 (example)",
+            tips: "Walk down to the lower viewing deck opposite the row of pastel houses during calm tide so the emerald water creates a near-mirror symmetry. Include one or two moored fishing boats on the lower edge for authentic harbor scale."
+          },
+          zh: {
+            title: "基隆正濱漁港彩色屋倒影",
+            area: "基隆中正區",
+            bestTime: "14:30–16:30 下午順光",
+            lens: "35mm · f/5.6（參考焦段）",
+            tips: "走到彩色屋正對面的觀景階梯低平台拍攝，挑漲潮且無風時水面會出現整排彩色屋倒影；畫面下緣帶入一兩艘停泊小漁船，比例和故事感會完整很多。"
+          },
+          notes: []
+        }
+      ];
+
+      function detectInitialLang() {
+        try {
+          const saved = window.localStorage.getItem("portfolio-language");
+          if (saved === "en" || saved === "zh") return saved;
+        } catch (e) {}
+        return (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
+      }
+
+      const state = {
+        lang: detectInitialLang(),
+        spots: JSON.parse(JSON.stringify(INITIAL_SPOTS)),
+        selectedId: null,
+        hoveredId: null,
+        filter: "all",
+        creating: false,
+        draftPin: null,
+        showGrid: false,
+        likedIds: new Set(),
+        // Map pan/zoom transform
+        scale: 1,
+        tx: 0,
+        ty: 0,
+        dragging: false,
+        dragMoved: false,
+        dragStartX: 0,
+        dragStartY: 0,
+        dragBaseTx: 0,
+        dragBaseTy: 0
+      };
+
+      const el = {
+        badge: document.getElementById("demo-badge"),
+        filterBar: document.getElementById("filter-bar"),
+        btnAdd: document.getElementById("btn-add-spot"),
+        btnLang: document.getElementById("btn-lang"),
+        sidebar: document.getElementById("sidebar"),
+        createContainer: document.getElementById("create-container"),
+        detailContainer: document.getElementById("detail-container"),
+        listContainer: document.getElementById("list-container"),
+        mapStage: document.getElementById("map-stage"),
+        mapLayer: document.getElementById("map-canvas-layer"),
+        mapBanner: document.getElementById("map-banner"),
+        mapLegend: document.getElementById("map-legend"),
+        pinsLayer: document.getElementById("pins-layer"),
+        zoomIn: document.getElementById("zoom-in"),
+        zoomOut: document.getElementById("zoom-out"),
+        zoomReset: document.getElementById("zoom-reset"),
+        toast: document.getElementById("toast"),
+        toastMsg: document.getElementById("toast-msg"),
+        toastAction: document.getElementById("toast-action"),
+        lightbox: document.getElementById("lightbox"),
+        lightboxImg: document.getElementById("lightbox-img"),
+        lightboxGrid: document.getElementById("lightbox-grid"),
+        lightboxCaption: document.getElementById("lightbox-caption"),
+        lightboxGridBtn: document.getElementById("lightbox-grid-btn"),
+        lightboxClose: document.getElementById("lightbox-close")
+      };
+
+      // Projection: lat/lng <-> percentage of SVG viewBox (0..100%)
+      function project(lat, lng) {
+        const xPct = ((lng - BOUNDS.minLng) / (BOUNDS.maxLng - BOUNDS.minLng)) * 100;
+        const yPct = ((BOUNDS.maxLat - lat) / (BOUNDS.maxLat - BOUNDS.minLat)) * 100;
+        return { x: Math.max(4, Math.min(96, xPct)), y: Math.max(6, Math.min(94, yPct)) };
+      }
+
+      function unproject(xPct, yPct) {
+        const lng = BOUNDS.minLng + (xPct / 100) * (BOUNDS.maxLng - BOUNDS.minLng);
+        const lat = BOUNDS.maxLat - (yPct / 100) * (BOUNDS.maxLat - BOUNDS.minLat);
+        return { lat, lng };
+      }
+
+      function getSpotText(spot) {
+        return spot[state.lang] || spot.en;
+      }
+
+      function readSpotParam() {
+        const raw = new URLSearchParams(window.location.search).get("spot");
+        if (!raw || !/^\d+$/.test(raw)) return null;
+        return Number(raw);
+      }
+
+      function writeSpotParam(id, mode) {
+        try {
+          const url = new URL(window.location.href);
+          if (id == null) url.searchParams.delete("spot");
+          else url.searchParams.set("spot", String(id));
+          if (url.href === window.location.href) return;
+          if (mode === "push") window.history.pushState(null, "", url.href);
+          else window.history.replaceState(null, "", url.href);
+        } catch (e) {}
+      }
+
+      let toastTimer = null;
+      function showToast(msg, actionLabel, onAction) {
+        el.toastMsg.textContent = msg;
+        if (actionLabel) {
+          el.toastAction.textContent = actionLabel;
+          el.toastAction.style.display = "inline-block";
+          el.toastAction.onclick = onAction;
+        } else {
+          el.toastAction.style.display = "none";
+          el.toastAction.onclick = null;
+        }
+        el.toast.classList.remove("hidden");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.toast.classList.add("hidden"), 3200);
+      }
+
+      async function copySpotLink(id) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("spot", String(id));
+        let ok = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(url.href);
+            ok = true;
+          }
+        } catch (e) {}
+        if (!ok) {
+          const ta = document.createElement("textarea");
+          ta.value = url.href;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { ok = document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+        showToast(UI_COPY[state.lang].copied);
+      }
+
+      function applyMapTransform() {
+        el.mapLayer.style.transform = `translate(${state.tx}px, ${state.ty}px) scale(${state.scale})`;
+      }
+
+      function centerOnSpot(spot) {
+        if (!spot) return;
+        const rect = el.mapStage.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const pos = project(spot.lat, spot.lng);
+        const targetScale = Math.max(state.scale, 1.28);
+        state.scale = targetScale;
+        const px = (pos.x / 100) * rect.width;
+        const py = (pos.y / 100) * rect.height;
+        state.tx = rect.width * 0.5 - px * targetScale;
+        state.ty = rect.height * 0.52 - py * targetScale;
+        clampTransform();
+        applyMapTransform();
+      }
+
+      function clampTransform() {
+        const rect = el.mapStage.getBoundingClientRect();
+        const maxOverX = rect.width * 0.15;
+        const maxOverY = rect.height * 0.15;
+        const minTx = rect.width - rect.width * state.scale - maxOverX;
+        const maxTx = maxOverX;
+        const minTy = rect.height - rect.height * state.scale - maxOverY;
+        const maxTy = maxOverY;
+        state.tx = Math.min(maxTx, Math.max(minTx, state.tx));
+        state.ty = Math.min(maxTy, Math.max(minTy, state.ty));
+      }
+
+      function zoomBy(factor) {
+        const rect = el.mapStage.getBoundingClientRect();
+        const nextScale = Math.min(2.6, Math.max(1, state.scale * factor));
+        const cx = rect.width / 2;
+        const cy = rect.height / 2;
+        const ratio = nextScale / state.scale;
+        state.tx = cx - (cx - state.tx) * ratio;
+        state.ty = cy - (cy - state.ty) * ratio;
+        state.scale = nextScale;
+        if (state.scale <= 1.01) {
+          state.scale = 1;
+          state.tx = 0;
+          state.ty = 0;
+        } else {
+          clampTransform();
+        }
+        applyMapTransform();
+      }
+
+      function filteredSpots() {
+        if (state.filter === "all") return state.spots;
+        return state.spots.filter((s) => s.category === state.filter);
+      }
+
+      function selectSpot(id, options = {}) {
+        state.selectedId = id;
+        if (id != null) {
+          state.creating = false;
+          state.draftPin = null;
+        }
+        if (!options.skipUrl) {
+          writeSpotParam(id, options.replace ? "replace" : "push");
+        }
+        render();
+        if (id != null && !options.skipPan) {
+          const spot = state.spots.find((s) => s.id === id);
+          if (spot) centerOnSpot(spot);
+          el.sidebar.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+
+      function renderHeader() {
+        const c = UI_COPY[state.lang];
+        el.badge.textContent = c.badge;
+        el.btnAdd.textContent = state.creating ? c.cancelAdd : c.addSpot;
+        el.btnAdd.className = `btn ${state.creating ? "btn-danger" : "btn-primary"}`;
+        el.btnLang.textContent = c.langToggle;
+        el.mapLegend.textContent = c.legend;
+
+        const cats = ["all", "portrait", "golden", "blue", "waterfront"];
+        el.filterBar.innerHTML = cats
+          .map((cat) => `<button type="button" class="pill ${state.filter === cat ? "active" : ""}" data-cat="${cat}">${c.categories[cat]}</button>`)
+          .join("");
+
+        el.filterBar.querySelectorAll(".pill").forEach((btn) => {
+          btn.onclick = () => {
+            state.filter = btn.dataset.cat;
+            render();
+          };
+        });
+      }
+
+      function renderCreateForm() {
+        const c = UI_COPY[state.lang];
+        if (!state.creating) {
+          el.createContainer.innerHTML = "";
+          el.mapStage.classList.remove("creating");
+          el.mapBanner.classList.add("hidden");
+          return;
+        }
+        el.mapStage.classList.add("creating");
+        el.mapBanner.classList.remove("hidden");
+        el.mapBanner.textContent = state.draftPin
+          ? c.bannerPicked(state.draftPin.lat, state.draftPin.lng)
+          : c.bannerPick;
+
+        const latVal = state.draftPin ? state.draftPin.lat.toFixed(5) : "";
+        const lngVal = state.draftPin ? state.draftPin.lng.toFixed(5) : "";
+        const presets = INITIAL_SPOTS.map((s) => {
+          const t = getSpotText(s);
+          return `<option value="${s.photo}">${t.title}</option>`;
+        }).join("");
+
+        el.createContainer.innerHTML = `
+          <form class="create-form" id="spot-create-form">
+            <h2>${c.createTitle}</h2>
+            <p class="create-hint">${c.createHint}</p>
+            <div class="coords-row field">
+              <div>
+                <label for="f-lat">Latitude</label>
+                <input id="f-lat" type="text" readonly value="${latVal}" placeholder="Click map..." />
+              </div>
+              <div>
+                <label for="f-lng">Longitude</label>
+                <input id="f-lng" type="text" readonly value="${lngVal}" placeholder="Click map..." />
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-title">${c.fieldTitle}</label>
+              <input id="f-title" type="text" required placeholder="${c.fieldTitlePh}" />
+            </div>
+            <div class="coords-row field">
+              <div>
+                <label for="f-cat">${c.fieldCategory}</label>
+                <select id="f-cat">
+                  <option value="golden">${c.categories.golden}</option>
+                  <option value="portrait">${c.categories.portrait}</option>
+                  <option value="blue">${c.categories.blue}</option>
+                  <option value="waterfront">${c.categories.waterfront}</option>
+                </select>
+              </div>
+              <div>
+                <label for="f-time">${c.fieldTime}</label>
+                <input id="f-time" type="text" placeholder="${c.fieldTimePh}" />
+              </div>
+            </div>
+            <div class="coords-row field">
+              <div>
+                <label for="f-lens">${c.fieldLens}</label>
+                <input id="f-lens" type="text" placeholder="${c.fieldLensPh}" />
+              </div>
+              <div>
+                <label for="f-photo">${c.fieldPhoto}</label>
+                <select id="f-photo">${presets}</select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-tips">${c.fieldTips}</label>
+              <textarea id="f-tips" rows="3" placeholder="${c.fieldTipsPh}"></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">${c.saveSpot}</button>
+              <button type="button" class="btn" id="btn-cancel-form">${c.cancelAdd}</button>
+            </div>
+          </form>
+        `;
+
+        document.getElementById("btn-cancel-form").onclick = () => {
+          state.creating = false;
+          state.draftPin = null;
+          render();
+        };
+
+        document.getElementById("spot-create-form").onsubmit = (e) => {
+          e.preventDefault();
+          if (!state.draftPin) {
+            showToast(c.needPin);
+            return;
+          }
+          const title = document.getElementById("f-title").value.trim();
+          if (!title) return;
+          const cat = document.getElementById("f-cat").value;
+          const bestTime = document.getElementById("f-time").value.trim() || (state.lang === "zh" ? "17:00–18:00 黃金時刻" : "17:00–18:00 Golden Hour");
+          const lens = document.getElementById("f-lens").value.trim() || "35mm · f/2.8";
+          const photo = document.getElementById("f-photo").value;
+          const tips = document.getElementById("f-tips").value.trim() || (state.lang === "zh" ? "示範新增景點的構圖紀錄。" : "Demo photo-spot framing note.");
+          const newId = Math.max(...state.spots.map((s) => s.id)) + 1;
+          const newSpot = {
+            id: newId,
+            lat: state.draftPin.lat,
+            lng: state.draftPin.lng,
+            category: cat,
+            photo,
+            en: { title, area: "Northern Taiwan (Custom Pin)", bestTime, lens, tips },
+            zh: { title, area: "北台灣（自訂地標）", bestTime, lens, tips },
+            notes: []
+          };
+          state.spots.unshift(newSpot);
+          state.creating = false;
+          state.draftPin = null;
+          state.filter = "all";
+          selectSpot(newId);
+          showToast(c.createdToast, c.copyLink, () => copySpotLink(newId));
+        };
+      }
+
+      function renderDetail() {
+        const c = UI_COPY[state.lang];
+        const spot = state.spots.find((s) => s.id === state.selectedId);
+        if (!spot || state.creating) {
+          el.detailContainer.innerHTML = "";
+          return;
+        }
+        const t = getSpotText(spot);
+        const catLabel = c.categories[spot.category] || spot.category;
+
+        const notesHtml = spot.notes.length
+          ? spot.notes
+              .map((n) => `<div class="note-item"><span class="note-author">${escapeHtml(n.author)}</span><span>${escapeHtml(n.text)}</span></div>`)
+              .join("")
+          : `<p style="margin:0 0 6px;font-size:12px;color:var(--muted);">${escapeHtml(c.noteEmpty)}</p>`;
+
+        el.detailContainer.innerHTML = `
+          <section class="detail-panel" data-testid="spot-detail-panel" aria-label="${escapeHtml(t.title)}">
+            <div class="detail-photo-wrap">
+              <img class="detail-photo" src="${spot.photo}" alt="${escapeHtml(t.title)}" />
+              <div class="framing-grid thirds ${state.showGrid ? "visible" : ""}" id="detail-grid"></div>
+              <div class="photo-overlay-controls">
+                <button type="button" class="overlay-chip ${state.showGrid ? "active" : ""}" id="btn-toggle-grid">${c.gridBtn}</button>
+                <button type="button" class="overlay-chip" id="btn-expand-photo">${c.zoomBtn}</button>
+              </div>
+              <span class="photo-badge-bottom">${escapeHtml(catLabel)} · ${escapeHtml(t.area)}</span>
+            </div>
+            <div class="detail-body">
+              <div class="detail-head">
+                <div>
+                  <h2 class="detail-title" data-testid="spot-detail-title">${escapeHtml(t.title)}</h2>
+                  <p class="detail-sub">${escapeHtml(c.sampleCredit)}</p>
+                </div>
+                <button type="button" class="btn btn-ghost-mono" id="btn-close-detail">${c.close}</button>
+              </div>
+
+              <div class="meta-grid">
+                <div class="meta-box">
+                  <div class="meta-label">${c.bestTime}</div>
+                  <div class="meta-value">${escapeHtml(t.bestTime)}</div>
+                </div>
+                <div class="meta-box">
+                  <div class="meta-label">${c.lens}</div>
+                  <div class="meta-value">${escapeHtml(t.lens)}</div>
+                </div>
+              </div>
+
+              <div class="tips-box">
+                <h4>${c.tipsTitle}</h4>
+                <p>${escapeHtml(t.tips)}</p>
+              </div>
+
+              <div class="detail-actions">
+                <span class="coords-tag">${spot.lat.toFixed(4)}, ${spot.lng.toFixed(4)}</span>
+                <div class="action-row">
+                  <button type="button" class="btn" id="btn-copy-link">${c.copyLink}</button>
+                </div>
+              </div>
+
+              <div class="notes-section">
+                <p class="notes-title">${c.notesTitle} (${spot.notes.length})</p>
+                <div>${notesHtml}</div>
+                <form class="note-form" id="note-form">
+                  <input class="note-input" id="note-input" type="text" placeholder="${c.notePlaceholder}" maxlength="160" />
+                  <button type="submit" class="btn">${c.notePost}</button>
+                </form>
+              </div>
+            </div>
+          </section>
+        `;
+
+        document.getElementById("btn-close-detail").onclick = () => selectSpot(null);
+        document.getElementById("btn-toggle-grid").onclick = () => {
+          state.showGrid = !state.showGrid;
+          renderDetail();
+        };
+        document.getElementById("btn-expand-photo").onclick = () => openLightbox(spot);
+        document.getElementById("btn-copy-link").onclick = () => copySpotLink(spot.id);
+        document.getElementById("note-form").onsubmit = (e) => {
+          e.preventDefault();
+          const input = document.getElementById("note-input");
+          const val = input.value.trim();
+          if (!val) return;
+          spot.notes.push({ author: state.lang === "zh" ? "本機訪客：" : "Session guest:", text: val });
+          renderDetail();
+        };
+      }
+
+      function renderList() {
+        const c = UI_COPY[state.lang];
+        const visible = filteredSpots();
+        const cardsHtml = visible
+          .map((spot) => {
+            const t = getSpotText(spot);
+            const selected = spot.id === state.selectedId;
+            const catLabel = c.categories[spot.category] || spot.category;
+            return `
+              <article class="spot-card ${selected ? "selected" : ""}" data-spot-id="${spot.id}" tabindex="0" role="button" aria-pressed="${selected}">
+                <div class="card-img-wrap">
+                  <img class="card-img" src="${spot.photo}" alt="${escapeHtml(t.title)}" loading="lazy" />
+                  <span class="card-tag">${escapeHtml(catLabel)}</span>
+                </div>
+                <div class="card-body">
+                  <h3 class="card-title">${escapeHtml(t.title)}</h3>
+                  <p class="card-time">${escapeHtml(t.bestTime)}</p>
+                  <div class="card-footer">
+                    <span>${escapeHtml(t.area)}</span>
+                    <span>${spot.lat.toFixed(2)}°N</span>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        el.listContainer.innerHTML = `
+          <div class="list-head">
+            <h2>${c.photoSpots}</h2>
+            <span class="list-count">${c.spotsCount(visible.length)}</span>
+          </div>
+          <div class="spot-grid">${cardsHtml}</div>
+        `;
+
+        el.listContainer.querySelectorAll(".spot-card").forEach((card) => {
+          const id = Number(card.dataset.spotId);
+          card.onclick = () => selectSpot(id);
+          card.onkeydown = (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              selectSpot(id);
+            }
+          };
+          card.onmouseenter = () => setHovered(id);
+          card.onmouseleave = () => setHovered(null);
+        });
+      }
+
+      function setHovered(id) {
+        state.hoveredId = id;
+        el.pinsLayer.querySelectorAll(".map-pin").forEach((pin) => {
+          pin.classList.toggle("hovered", Number(pin.dataset.spotId) === id);
+        });
+      }
+
+      function renderPins() {
+        const visible = filteredSpots();
+        let html = visible
+          .map((spot) => {
+            const pos = project(spot.lat, spot.lng);
+            const t = getSpotText(spot);
+            const selected = spot.id === state.selectedId;
+            const hovered = spot.id === state.hoveredId;
+            return `
+              <button type="button"
+                      class="map-pin ${selected ? "selected" : ""} ${hovered ? "hovered" : ""}"
+                      data-spot-id="${spot.id}"
+                      style="left:${pos.x.toFixed(2)}%; top:${pos.y.toFixed(2)}%;"
+                      aria-label="${escapeHtml(t.title)}">
+                <span class="pin-label">${escapeHtml(t.title)}</span>
+                <div class="pin-bubble">
+                  <img src="${spot.photo}" alt="" />
+                </div>
+                <div class="pin-tail"></div>
+              </button>
+            `;
+          })
+          .join("");
+
+        if (state.creating && state.draftPin) {
+          const pos = project(state.draftPin.lat, state.draftPin.lng);
+          html += `
+            <div class="draft-pin" style="left:${pos.x.toFixed(2)}%; top:${pos.y.toFixed(2)}%;">
+              <div class="draft-dot"></div>
+            </div>
+          `;
+        }
+
+        el.pinsLayer.innerHTML = html;
+
+        el.pinsLayer.querySelectorAll(".map-pin").forEach((pin) => {
+          const id = Number(pin.dataset.spotId);
+          pin.onclick = (e) => {
+            e.stopPropagation();
+            if (state.creating) {
+              const spot = state.spots.find((s) => s.id === id);
+              if (spot) {
+                state.draftPin = { lat: spot.lat, lng: spot.lng };
+                renderCreateForm();
+                renderPins();
+              }
+            } else {
+              selectSpot(id);
+            }
+          };
+        });
+      }
+
+      function openLightbox(spot) {
+        const t = getSpotText(spot);
+        el.lightboxImg.src = spot.photo;
+        el.lightboxImg.alt = t.title;
+        el.lightboxCaption.textContent = `${t.title} — ${t.lens}`;
+        el.lightboxGrid.classList.toggle("visible", state.showGrid);
+        el.lightboxGridBtn.classList.toggle("active", state.showGrid);
+        el.lightboxGridBtn.textContent = UI_COPY[state.lang].gridBtn;
+        el.lightboxClose.textContent = UI_COPY[state.lang].close;
+        el.lightbox.classList.remove("hidden");
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function render() {
+        document.documentElement.lang = state.lang === "zh" ? "zh-Hant" : "en";
+        renderHeader();
+        renderCreateForm();
+        renderDetail();
+        renderList();
+        renderPins();
+      }
+
+      // Wire events
+      el.btnLang.onclick = () => {
+        state.lang = state.lang === "zh" ? "en" : "zh";
+        render();
+      };
+
+      el.btnAdd.onclick = () => {
+        state.creating = !state.creating;
+        state.draftPin = null;
+        if (state.creating) {
+          state.selectedId = null;
+          writeSpotParam(null, "replace");
+        }
+        render();
+      };
+
+      el.zoomIn.onclick = () => zoomBy(1.3);
+      el.zoomOut.onclick = () => zoomBy(1 / 1.3);
+      el.zoomReset.onclick = () => {
+        state.scale = 1;
+        state.tx = 0;
+        state.ty = 0;
+        applyMapTransform();
+      };
+
+      // Drag pan + Click-to-drop-pin on Map Stage
+      el.mapStage.addEventListener("pointerdown", (e) => {
+        if (e.target.closest(".map-pin") || e.target.closest(".map-controls")) return;
+        state.dragging = true;
+        state.dragMoved = false;
+        state.dragStartX = e.clientX;
+        state.dragStartY = e.clientY;
+        state.dragBaseTx = state.tx;
+        state.dragBaseTy = state.ty;
+        if (!state.creating) el.mapStage.classList.add("dragging");
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!state.dragging) return;
+        const dx = e.clientX - state.dragStartX;
+        const dy = e.clientY - state.dragStartY;
+        if (Math.hypot(dx, dy) > 4) state.dragMoved = true;
+        if (!state.creating && state.scale > 1) {
+          state.tx = state.dragBaseTx + dx;
+          state.ty = state.dragBaseTy + dy;
+          clampTransform();
+          applyMapTransform();
+        }
+      });
+
+      window.addEventListener("pointerup", (e) => {
+        if (!state.dragging) return;
+        state.dragging = false;
+        el.mapStage.classList.remove("dragging");
+        if (state.dragMoved) return;
+        if (!e.target.closest("#map-stage") || e.target.closest(".map-pin") || e.target.closest(".map-controls")) return;
+        if (state.creating) {
+          const rect = el.mapStage.getBoundingClientRect();
+          const localX = (e.clientX - rect.left - state.tx) / state.scale;
+          const localY = (e.clientY - rect.top - state.ty) / state.scale;
+          const xPct = (localX / rect.width) * 100;
+          const yPct = (localY / rect.height) * 100;
+          state.draftPin = unproject(xPct, yPct);
+          renderCreateForm();
+          renderPins();
+        }
+      });
+
+      // Lightbox controls
+      el.lightboxGridBtn.onclick = () => {
+        state.showGrid = !state.showGrid;
+        el.lightboxGrid.classList.toggle("visible", state.showGrid);
+        el.lightboxGridBtn.classList.toggle("active", state.showGrid);
+        renderDetail();
+      };
+      el.lightboxClose.onclick = () => el.lightbox.classList.add("hidden");
+      el.lightbox.onclick = (e) => {
+        if (e.target === el.lightbox) el.lightbox.classList.add("hidden");
+      };
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") el.lightbox.classList.add("hidden");
+      });
+
+      // URL deep-link popstate support (?spot=<id>)
+      window.addEventListener("popstate", () => {
+        const id = readSpotParam();
+        if (id && state.spots.some((s) => s.id === id)) {
+          selectSpot(id, { skipUrl: true });
+        } else {
+          selectSpot(null, { skipUrl: true });
+        }
+      });
+
+      // Init: honor ?spot=<id> if present, otherwise pre-select spot #1 (Xiangshan Taipei 101) so first open looks immediately rich!
+      const deepId = readSpotParam();
+      if (deepId && state.spots.some((s) => s.id === deepId)) {
+        state.selectedId = deepId;
+      } else {
+        state.selectedId = 1;
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>
