@@ -183,9 +183,9 @@
 
     /* Left Sidebar */
     .sidebar {
-      width: 440px;
-      max-width: 46vw;
-      min-width: 340px;
+      width: 380px;
+      max-width: 40vw;
+      min-width: 310px;
       background: var(--bg);
       border-right: 1px solid var(--line);
       overflow-y: auto;
@@ -608,7 +608,7 @@
     .map-stage {
       flex: 1 1 auto;
       position: relative;
-      background: var(--map-water);
+      background: radial-gradient(circle at 35% 22%, #132436 0%, #0b141e 75%);
       overflow: hidden;
       user-select: none;
       touch-action: none;
@@ -619,8 +619,19 @@
     .map-canvas-layer {
       position: absolute;
       inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      container-type: size;
       transform-origin: 0 0;
       will-change: transform;
+    }
+
+    .map-frame {
+      position: relative;
+      width: min(100cqw, calc(100cqh * 1000 / 720));
+      height: min(100cqh, calc(100cqw * 720 / 1000));
+      flex: 0 0 auto;
     }
 
     .map-svg {
@@ -933,7 +944,8 @@
       <section class="map-stage" id="map-stage" aria-label="Northern Taiwan Photo Spot Map">
         <div class="map-banner hidden" id="map-banner"></div>
         <div class="map-canvas-layer" id="map-canvas-layer">
-          <svg class="map-svg" id="map-svg" viewBox="0 0 1000 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <div class="map-frame" id="map-frame">
+          <svg class="map-svg" id="map-svg" viewBox="0 0 1000 720" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
             <defs>
               <radialGradient id="oceanGrad" cx="35%" cy="22%" r="75%">
                 <stop offset="0%" stop-color="#132436" />
@@ -1000,10 +1012,10 @@
             </g>
 
             <!-- Geographic Labels -->
-            <g font-family="ui-monospace, Menlo, monospace" font-size="11" fill="rgba(205, 220, 228, 0.52)" letter-spacing="1.2">
-              <text x="64" y="182">TAIWAN STRAIT</text>
+            <g font-family="ui-monospace, Menlo, monospace" font-size="11" fill="rgba(205, 220, 228, 0.56)" letter-spacing="1.2">
+              <text x="58" y="138">TAIWAN STRAIT</text>
               <text x="640" y="106">EAST CHINA SEA</text>
-              <text x="150" y="246">TAMSUI 淡水</text>
+              <text x="158" y="246">TAMSUI 淡水</text>
               <text x="330" y="254">YANGMINGSHAN 陽明山</text>
               <text x="275" y="514">TAIPEI BASIN 台北盆地</text>
               <text x="652" y="294">KEELUNG 基隆</text>
@@ -1011,6 +1023,7 @@
             </g>
           </svg>
           <div class="pins-layer" id="pins-layer"></div>
+          </div>
         </div>
 
         <div class="map-legend" id="map-legend">Offline Vector Map · 25.00°N–25.25°N, 121.38°E–121.92°E</div>
@@ -1425,12 +1438,17 @@
       function centerOnSpot(spot) {
         if (!spot) return;
         const rect = el.mapStage.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
+        const frameEl = document.getElementById("map-frame");
+        if (!rect.width || !rect.height || !frameEl) return;
+        const fw = frameEl.offsetWidth || rect.width;
+        const fh = frameEl.offsetHeight || rect.height;
+        const ox = (rect.width - fw) / 2;
+        const oy = (rect.height - fh) / 2;
         const pos = project(spot.lat, spot.lng);
-        const targetScale = Math.max(state.scale, 1.28);
+        const targetScale = Math.max(state.scale, 1.24);
         state.scale = targetScale;
-        const px = (pos.x / 100) * rect.width;
-        const py = (pos.y / 100) * rect.height;
+        const px = ox + (pos.x / 100) * fw;
+        const py = oy + (pos.y / 100) * fh;
         state.tx = rect.width * 0.5 - px * targetScale;
         state.ty = rect.height * 0.52 - py * targetScale;
         clampTransform();
@@ -1908,11 +1926,10 @@
         if (state.dragMoved) return;
         if (!e.target.closest("#map-stage") || e.target.closest(".map-pin") || e.target.closest(".map-controls")) return;
         if (state.creating) {
-          const rect = el.mapStage.getBoundingClientRect();
-          const localX = (e.clientX - rect.left - state.tx) / state.scale;
-          const localY = (e.clientY - rect.top - state.ty) / state.scale;
-          const xPct = (localX / rect.width) * 100;
-          const yPct = (localY / rect.height) * 100;
+          const frameEl = document.getElementById("map-frame") || el.mapStage;
+          const rect = frameEl.getBoundingClientRect();
+          const xPct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+          const yPct = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
           state.draftPin = unproject(xPct, yPct);
           renderCreateForm();
           renderPins();

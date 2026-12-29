@@ -24,7 +24,9 @@ export function useLocationHref() {
 }
 
 export function normalizePath(pathname: string) {
-  const trimmed = pathname.replace(/\/+$/, "");
+  const withoutIndex = pathname.replace(/\/index\.html$/i, "");
+  const withoutHtml = withoutIndex.replace(/\.html$/i, "");
+  const trimmed = withoutHtml.replace(/\/+$/, "");
   return trimmed === "" ? "/" : trimmed;
 }
 

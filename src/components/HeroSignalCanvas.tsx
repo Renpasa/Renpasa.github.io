@@ -304,7 +304,7 @@ const FILLERS = ["um", "so", "uh", "like", "...", "well", "and", "?"];
 
 function drawTokens(field: Field, band: Band) {
   const { ctx, w, t, scroll, compact, copyRight, lens, form } = field;
-  const quiet = (x: number) => lerp(0.4, 1, span(x, copyRight - 60, copyRight + 40));
+  const quiet = (x: number) => lerp(0.14, 1, span(x, copyRight - 40, copyRight + 80));
   const size = compact ? 11 : 13;
   const gap = size * 2.3;
   const mid = band.top + band.height / 2;

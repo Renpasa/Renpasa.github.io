@@ -109,10 +109,9 @@ export default function CasePage({ kind }: { kind: CaseKind }) {
           </dl>
         </div>
 
-        {kind !== "bio" && kind !== "testbed" ? (
+        {kind === "ae" || kind === "m1" || kind === "m2" ? (
           <p className="mt-8 max-w-[46rem] border-l-2 border-line pl-4 text-xs leading-relaxed text-muted">
-            {t.page.privateSourceNote}
-            {kind !== "ae" ? ` ${t.page.aggregateNote}` : ""}
+            {t.page.privateSourceNotes[kind]}
           </p>
         ) : null}
 

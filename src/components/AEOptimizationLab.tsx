@@ -22,7 +22,9 @@ export default function AEOptimizationLab() {
           <p className="eyebrow text-rust">{copy.eyebrow}</p>
           <h2
             id="ae-lab-title"
-            className="serif-display mt-3 text-3xl text-ink sm:text-[2.35rem]"
+            className={`serif-display mt-3 text-3xl text-ink sm:text-[2.35rem] ${
+              language === "zh" ? "zh-case-title" : ""
+            }`}
           >
             {copy.title}
           </h2>

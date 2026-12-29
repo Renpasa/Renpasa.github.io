@@ -26,7 +26,7 @@ export default function SelectedWork() {
             whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1], delay: index * 0.06 }}
-            className="grid gap-3 border-b border-line py-8 sm:py-10 md:grid-cols-[9.5rem_minmax(0,1fr)] md:gap-10"
+            className="grid gap-3 border-b border-line py-8 last:border-b-0 sm:py-10 md:grid-cols-[9.5rem_minmax(0,1fr)] md:gap-10"
           >
             <div className="font-mono text-[10px] leading-[1.7] tracking-[0.09em] text-muted uppercase">
               <p className="text-rust">{card.index}</p>
@@ -34,7 +34,7 @@ export default function SelectedWork() {
             </div>
 
             <div className="min-w-0">
-              <h3 className="max-w-[36rem] font-serif text-[1.55rem] leading-[1.22] tracking-[-0.02em] text-ink sm:text-[1.8rem]">
+              <h3 className="max-w-[40rem] font-serif text-[1.55rem] leading-[1.24] tracking-[-0.02em] text-balance text-ink sm:text-[1.8rem]">
                 <AppLink
                   href={card.href}
                   className="transition-colors hover:text-rust"

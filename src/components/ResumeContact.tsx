@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { ArrowUpRight, Copy, FileText, Github, Mail } from "lucide-react";
 import { useTranslation } from "../store/useTranslation";
 
@@ -8,12 +8,7 @@ const GITHUB = "https://github.com/Renpasa";
 export default function ResumeContact() {
   const t = useTranslation();
   const contact = t.contact;
-  const dialogRef = useRef<HTMLDialogElement>(null);
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
-
-  const openResumeStatus = () => {
-    dialogRef.current?.showModal();
-  };
 
   const copyEmail = async () => {
     try {
@@ -64,7 +59,7 @@ export default function ResumeContact() {
             </a>
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
             <button
               type="button"
               onClick={copyEmail}
@@ -73,14 +68,25 @@ export default function ResumeContact() {
               <Copy size={14} aria-hidden="true" />
               {contact.copyEmail}
             </button>
-            <button
-              type="button"
-              onClick={openResumeStatus}
-              className="inline-flex min-h-11 items-center gap-2 border-b border-transparent pb-0.5 text-sm text-muted transition-colors hover:border-line hover:text-ink"
+            <a
+              href={contact.resumePrimaryHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-2 border-b border-line pb-0.5 text-sm font-medium text-ink transition-colors hover:border-rust hover:text-rust"
             >
-              <FileText size={14} aria-hidden="true" />
-              {contact.resumeButton}
-            </button>
+              <FileText size={14} aria-hidden="true" className="text-rust" />
+              {contact.resumePrimaryLabel}
+              <ArrowUpRight size={13} aria-hidden="true" className="text-muted" />
+            </a>
+            <a
+              href={contact.resumeAltHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-1.5 border-b border-transparent pb-0.5 text-sm text-muted transition-colors hover:border-line hover:text-ink"
+            >
+              {contact.resumeAltLabel}
+              <ArrowUpRight size={12} aria-hidden="true" />
+            </a>
           </div>
 
           <p className="min-h-5 text-xs text-muted" aria-live="polite">
@@ -93,32 +99,6 @@ export default function ResumeContact() {
           </p>
         </div>
       </div>
-
-      <dialog
-        ref={dialogRef}
-        className="portfolio-dialog w-full max-w-[28rem]"
-        aria-labelledby="resume-dialog-title"
-      >
-        <div className="p-6 sm:p-8">
-          <p className="eyebrow text-rust">{contact.dialogEyebrow}</p>
-          <h2 id="resume-dialog-title" className="mt-3 font-serif text-3xl text-ink">
-            {contact.dialogTitle}
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-muted">{contact.dialogBody}</p>
-          <p className="mt-4 border-l-2 border-line pl-3 font-mono text-[10px] leading-relaxed tracking-[0.03em] text-muted">
-            {contact.dialogNote}
-          </p>
-          <form method="dialog" className="mt-6">
-            <button
-              type="submit"
-              autoFocus
-              className="min-h-11 bg-ink px-4 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-accent"
-            >
-              {contact.close}
-            </button>
-          </form>
-        </div>
-      </dialog>
     </section>
   );
 }

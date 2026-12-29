@@ -16,10 +16,18 @@ export default function Hero() {
       {/* Full-bleed background canvas */}
       <HeroSignalCanvas />
 
-      {/* Subtle readability scrim behind hero copy */}
+      {/* Readability scrim behind hero copy so background watermark never clashes with text */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-paper/92 via-paper/75 to-paper/25 sm:via-paper/65 sm:to-transparent"
+        className="pointer-events-none absolute inset-0 z-[1] bg-paper/82 sm:hidden"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1] hidden sm:block"
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(251,249,246,0.97) 0%, rgba(251,249,246,0.94) 44%, rgba(251,249,246,0.72) 60%, rgba(251,249,246,0.16) 78%, rgba(251,249,246,0) 100%)",
+        }}
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[1120px] px-5 pt-20 pb-20 sm:px-8 sm:pt-28 sm:pb-28 lg:pt-32 lg:pb-32">

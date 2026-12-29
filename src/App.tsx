@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
 import ErrorBoundary from "./components/ErrorBoundary";
 import Footer from "./components/Footer";
@@ -41,31 +41,48 @@ export default function App() {
     document.title = pageTitle;
   }, [language, pageTitle]);
 
+  useLayoutEffect(() => {
+    const targetId = hashPart.replace(/^#/, "");
+    if (targetId) return;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, [hashPart, pathPart]);
+
   useEffect(() => {
     const targetId = hashPart.replace(/^#/, "");
     let cancelled = false;
 
-    const scroll = () => {
+    if (!targetId) {
+      const raf = window.requestAnimationFrame(() => {
+        if (cancelled) return;
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+      });
+      return () => {
+        cancelled = true;
+        window.cancelAnimationFrame(raf);
+      };
+    }
+
+    const scrollToTarget = () => {
       if (cancelled) return false;
-      if (targetId) {
-        const target = document.getElementById(targetId);
-        if (!target) return false;
-        target.scrollIntoView({
-          behavior: shouldReduceMotion ? "auto" : "smooth",
-          block: "start",
-        });
-        return true;
-      }
-      window.scrollTo({ top: 0, behavior: "auto" });
+      const target = document.getElementById(targetId);
+      if (!target) return false;
+      target.scrollIntoView({
+        behavior: shouldReduceMotion ? "auto" : "smooth",
+        block: "start",
+      });
       return true;
     };
 
-    if (scroll()) return;
+    if (scrollToTarget()) return;
 
     let attempts = 0;
     const timer = window.setInterval(() => {
       attempts += 1;
-      if (scroll() || attempts > 12) window.clearInterval(timer);
+      if (scrollToTarget() || attempts > 12) window.clearInterval(timer);
     }, 50);
 
     return () => {

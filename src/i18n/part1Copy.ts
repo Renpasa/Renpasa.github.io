@@ -449,7 +449,7 @@ export type Part1Copy = typeof part1En;
 export const part1Zh: Part1Copy = {
   "aeLab": {
     "eyebrow": "最佳化實驗室",
-    "title": "對 AE Factory 做了五項改動，以及每一項量測到什麼",
+    "title": "AE Factory 五項改動，以及每一項實際量測到的結果",
     "intro": "選一個實驗，閱讀問題、方法與結果。動畫會重播每項改動如何運作。五項實驗最後會在表格中並排比較。",
     "chooseLabel": "選擇實驗",
     "problem": "問題",

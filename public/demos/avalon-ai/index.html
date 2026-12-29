@@ -8,6 +8,18 @@
     <!-- Google Fonts for Medieval Typography -->
 <script type="module" crossorigin src="/demos/avalon-ai/assets/index-TvREwabP.js"></script>
     <link rel="stylesheet" crossorigin href="/demos/avalon-ai/assets/index-BV7lLD2I.css">
+    <style>
+      /* Keep "Embark on Quest" CTA in document flow below the setup cards so it never overlaps Lady of the Lake at 1280x720 / 1280x800 */
+      div.fixed.bottom-10.left-0.right-0.z-50 {
+        position: static !important;
+        margin-top: 2rem !important;
+        padding-bottom: 1.5rem !important;
+        pointer-events: auto !important;
+      }
+      .max-w-4xl.pb-20 {
+        padding-bottom: 2.5rem !important;
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>

@@ -58,13 +58,11 @@ export interface ContactCopy {
   copyEmail: string;
   copied: string;
   copyFailed: string;
-  resumeButton: string;
+  resumePrimaryLabel: string;
+  resumePrimaryHref: string;
+  resumeAltLabel: string;
+  resumeAltHref: string;
   status: string;
-  dialogEyebrow: string;
-  dialogTitle: string;
-  dialogBody: string;
-  dialogNote: string;
-  close: string;
   mailSubject: string;
 }
 
@@ -109,8 +107,11 @@ export interface PageCopy {
   human: string;
   agent: string;
   outcome: string;
-  privateSourceNote: string;
-  aggregateNote: string;
+  privateSourceNotes: {
+    ae: string;
+    m1: string;
+    m2: string;
+  };
   notFoundEyebrow: string;
   notFoundTitle: string;
   notFoundBody: string;
@@ -232,19 +233,16 @@ export const en: Copy = {
   },
   contact: {
     label: "Contact",
-    body: "Happy to talk shop about agent workflows, data pipelines, signal processing, or send over my latest resume—email is fastest.",
+    body: "Happy to talk shop about agent workflows, data pipelines, or signal processing—email is fastest, or grab my resume PDF directly below.",
     githubLabel: "GitHub",
     copyEmail: "Copy email",
     copied: "Email copied.",
     copyFailed: "Copy failed — the address is shown above.",
-    resumeButton: "Resume PDF",
-    status: "Resume PDF · send by email",
-    dialogEyebrow: "Resume",
-    dialogTitle: "Need the PDF?",
-    dialogBody:
-      "Email me and I'll send the current resume PDF right over.",
-    dialogNote: "Direct email is the fastest way to reach me.",
-    close: "Close",
+    resumePrimaryLabel: "Resume PDF (EN)",
+    resumePrimaryHref: "/resume/Yang-Hao-Li-Resume-EN.pdf",
+    resumeAltLabel: "中文版 PDF",
+    resumeAltHref: "/resume/Yang-Hao-Li-Resume-ZH.pdf",
+    status: "Resume PDF (V2.4) · opens directly in browser for preview or download",
     mailSubject: "Hi Yang-Hao — saw your portfolio",
   },
   footer: {
@@ -264,10 +262,11 @@ export const en: Copy = {
     human: "My calls",
     agent: "Agent execution",
     outcome: "What shipped",
-    privateSourceNote:
-      "Private source code and raw transcripts are not published here.",
-    aggregateNote:
-      "Public market data and aggregate checks only—no private holdings or live P&L.",
+    privateSourceNotes: {
+      ae: "Private source code and internal run logs are not published here.",
+      m1: "Private source code and raw transcripts are not published here. Public YouTube links and single-day snapshot receipts only.",
+      m2: "Private source code is not published here. Public market data and aggregate checks only—no private holdings or live P&L.",
+    },
     notFoundEyebrow: "404",
     notFoundTitle: "Nothing at this URL.",
     notFoundBody:
@@ -451,7 +450,7 @@ export const zh: Copy = {
       {
         index: "02",
         label: "Q_bridge M1 · 每日市場精讀",
-        title: "Q_bridge M1：每天二十幾集財經節目，怎麼做成讀得下去的溯源日報？",
+        title: "Q_bridge M1：把每天二十幾集節目，整理成可溯源日報",
         summary:
           "起點很單純：每天節目太多看不完，直接丟給 AI 又常把講者觀點混在一起。這頁紀錄架構怎麼轉彎、還有哪些待解問題，也附上 2026-12-21 示範日報（22/22 集）給你實際滑看看。",
         evidence: "2026-12-21 示範日報（22/22 集）· 12/01 稽核樣本（36/36 條）",
@@ -501,18 +500,16 @@ export const zh: Copy = {
   },
   contact: {
     label: "聯絡",
-    body: "想聊 AI 開發工作流、資料管線、訊號處理，或需要最新版履歷，直接寫信給我最快。",
+    body: "想聊 AI 開發工作流、資料管線或訊號處理，歡迎直接寫信給我；履歷 PDF 也可以直接點擊下方預覽或下載。",
     githubLabel: "GitHub",
     copyEmail: "複製 email",
     copied: "已複製 email。",
     copyFailed: "複製失敗，可以直接抄上方信箱。",
-    resumeButton: "履歷 PDF",
-    status: "履歷 PDF · 歡迎來信索取",
-    dialogEyebrow: "履歷",
-    dialogTitle: "想看完整履歷 PDF？",
-    dialogBody: "寫封信給我，我會把最新版履歷 PDF 寄過去。",
-    dialogNote: "直接來信是最快的聯絡方式。",
-    close: "關閉",
+    resumePrimaryLabel: "履歷 PDF（中文）",
+    resumePrimaryHref: "/resume/Yang-Hao-Li-Resume-ZH.pdf",
+    resumeAltLabel: "English PDF",
+    resumeAltHref: "/resume/Yang-Hao-Li-Resume-EN.pdf",
+    status: "履歷 PDF（V2.4）· 直接開啟預覽或下載",
     mailSubject: "Hi 洋昊 — 看了你的作品集",
   },
   footer: {
@@ -532,14 +529,17 @@ export const zh: Copy = {
     human: "我負責的判斷",
     agent: "Agent 執行",
     outcome: "實際交付",
-    privateSourceNote: "原始碼與原始逐字稿不公開。",
-    aggregateNote: "這裡只放公開市場資料與彙總證據，不含私人部位或實盤損益。",
+    privateSourceNotes: {
+      ae: "原始碼與內部執行紀錄不公開。",
+      m1: "原始碼與原始逐字稿不公開，這裡僅保留公開 YouTube 連結與單日稽核紀錄。",
+      m2: "原始碼不公開。這裡只放公開市場資料與彙總證據，不含私人部位或實盤損益。",
+    },
     notFoundEyebrow: "404",
     notFoundTitle: "這個網址目前沒有東西。",
     notFoundBody: "連結可能舊了或打錯字，回首頁重新挑一個案例看就好。",
     notFoundCta: "回首頁",
     titles: {
-      home: "李洋昊— 軟體工程師",
+      home: "李洋昊 — 軟體工程師",
       ae: "AE Factory — 李洋昊",
       m1: "Q_bridge M1 — 李洋昊",
       m2: "Q_bridge M2 — 李洋昊",
